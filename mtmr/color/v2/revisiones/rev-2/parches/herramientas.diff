@@ -1,0 +1,132 @@
+--- a/plantillas/progreso.applescript
++++ b/plantillas/progreso.applescript
+@@ -1,8 +1,11 @@
+ -- Progreso de Spotify en un botón: '1:23 ▮▮▮▮▯▯▯▯'. En el panel Música lleva también el total: '1:23 ▮▮▮▮▮▮▯▯▯▯▯▯ 3:45'.
+ --
+ -- La hora del botón sale del reloj del sistema: entre una pregunta y otra no se le manda nada a Spotify. Se le pregunta cada 5 s (por reloj,
+--- no por cuenta de ejecuciones) y enseguida si hubo un salto o un cambio desde un botón (archivo de marca), si cambió la canción, si cambió
+--- el estado (suena, pausa) o si la posición real se aparta más de 2 s de la calculada (así el contador no se mueve por un desfase de 1 s).
++-- no por cuenta de ejecuciones) y enseguida si hubo un salto o un cambio desde un botón (archivo de marca) o si, según el reloj, la canción
++-- acaba de terminar (entonces ya empezó la que sigue: se vuelve a preguntar cada segundo hasta verla, no hasta 5 s después). Al preguntar se
++-- ve si cambió la canción, si cambió el estado (suena, pausa) o si la posición real se aparta más de 2 s de la calculada (así el contador no
++-- se mueve por un desfase de 1 s). Un cambio hecho en la app de Spotify a media canción (pausa, otra canción, mover la barra) se nota en la
++-- siguiente pregunta: hasta 5 s después.
+ -- Corre cada 0.7 s: menos de 1 s para que ningún segundo se salte aunque otra ejecución de la misma cola lo retrase unas décimas (cada una de
+ -- las pocas que lanzan Python tarda unos 90 ms). Cada ejecución cuesta CPU en MTMR aunque el texto no cambie (CustomButtonTouchBarItem.swift:89-94
+ -- pone imagePosition y el título en cada refresco), por eso no es más rápido; el texto cambia una vez por segundo.
+@@ -54,7 +57,9 @@
+ if tPregunta is missing value then set tPregunta to ahora - 100
+ set marca to my leerMarca()
+ set forzar to (marca is not marcaVista)
+-if forzar or ((ahora - tPregunta) ≥ 5) then
++-- el reloj dice que la canción terminó: la siguiente ya empezó; se pregunta cada segundo (no cada 5 s) hasta verla o hasta que cambie el estado
++set alFinal to (estado is "suena" and dur > 0 and (my posicionAhora(ahora)) ≥ dur)
++if forzar or ((ahora - tPregunta) ≥ 5) or (alFinal and (ahora - tPregunta) ≥ 1) then
+ 	set marcaVista to marca
+ 	set tPregunta to ahora
+ 	set qEstado to "cerrado"
+--- a/actualizar-a-v2.sh.in
++++ b/actualizar-a-v2.sh.in
+@@ -1,7 +1,10 @@
+ #!/bin/sh
+-# Pasa la Touch Bar a la v2: reemplaza el preset instalado de MTMR por items-v2.json y le pone candado a acciones.sh y sesion-claude.py de esta
+-# carpeta (los que llaman los botones), con el mismo candado y el mismo formato de instalado.sha256 que usan instalar.sh y aplicar-color.sh.
++# Pasa la Touch Bar a la v2: reemplaza el preset instalado de MTMR por items-v2.json (el que está junto a este script) y le pone candado a
++# acciones.sh y sesion-claude.py de la raíz de v2/ (los que llaman los botones), con el mismo candado y el mismo formato de instalado.sha256 que
++# usan instalar.sh y aplicar-color.sh.
+ # Parte de la v1 (el preset a color instalado hoy) o de una revisión anterior de la v2. No abre ni cierra MTMR.
++# Este script puede estar en la raíz de v2/ (revisión 1.1) o en revisiones/rev-N/ (revisión 2 en adelante): acciones.sh, sesion-claude.py y
++# respaldos/ son siempre los de la raíz, que es la carpeta que llama el preset con su ruta absoluta.
+ #
+ # Uso:  sh actualizar-a-v2.sh              enseña lo que haría, sin tocar nada
+ #       sh actualizar-a-v2.sh --aplicar    lo hace
+@@ -33,15 +36,19 @@
+ anteriores="@ANTERIORES@"   # huellas de items-v2.json de revisiones anteriores que ya se hayan aplicado (de aquí se puede actualizar)
+ 
+ touchbar="$HOME/touchbar"
++# La raíz de v2/: ahí viven acciones.sh y sesion-claude.py (los que llaman los botones del preset, con su ruta absoluta) y respaldos/ (el estado para
++# regresar). Siempre es esta carpeta, aunque el script esté en revisiones/rev-N/: así el candado cae en los archivos que MTMR de verdad lanza y el
++# estado que dejó una aplicación anterior (la 1.1, por ejemplo) es el mismo que lee regresar-a-v1.sh.
++raiz="$touchbar/mtmr/color/v2"
+ nuevo="$aqui/items-v2.json"
+ dir_mtmr="$HOME/Library/Application Support/MTMR"
+ items="$dir_mtmr/items.json"
+ manifiesto="$touchbar/instalador/instalado.sha256"
+-respaldos="$aqui/respaldos"
++respaldos="$raiz/respaldos"
+ estado="$respaldos/ULTIMO-APLICADO.txt"
+ # los archivos que MTMR lanza con su permiso de Accesibilidad: llevan candado y huella, como los de scripts/
+-archivos_v2="$aqui/acciones.sh
+-$aqui/sesion-claude.py"
++archivos_v2="$raiz/acciones.sh
++$raiz/sesion-claude.py"
+ # lo que el preset llama y no cambia (la v2 sigue usando el guardián, el muñequito y Forzar de la v1)
+ dependencias="$touchbar/scripts/claude-barra.py
+ $touchbar/scripts/ram.py
+@@ -105,8 +112,12 @@
+   else bloqueo "${1##*/} no es el archivo que se revisó (huella $h, se esperaba $2)"; fi
+ }
+ verifica "$nuevo" "$sha_items"
+-verifica "$aqui/acciones.sh" "$sha_acciones"
+-verifica "$aqui/sesion-claude.py" "$sha_sesion"
++verifica "$raiz/acciones.sh" "$sha_acciones"
++verifica "$raiz/sesion-claude.py" "$sha_sesion"
++case "$aqui" in
++  "$raiz"|"$raiz"/revisiones/*) ;;
++  *) aviso "este script no está en $raiz ni en su carpeta revisiones/: igual se usan, y se les pone candado, los acciones.sh y sesion-claude.py de esa raíz, que son los que llama el preset" ;;
++esac
+ 
+ while IFS= read -r d; do
+   [ -n "$d" ] || continue
+--- a/regresar-a-v1.sh.in
++++ b/regresar-a-v1.sh.in
+@@ -1,7 +1,8 @@
+ #!/bin/sh
+ # Regresa a la v1: vuelve a poner el items.json y el instalado.sha256 que guardó actualizar-a-v2.sh (con la huella de cada archivo recalculada,
+ # para que `shasum -c instalado.sha256` dé OK), con el mismo candado y el mismo formato que usa instalar.sh, y quita el candado a los archivos que
+-# puso la v2 (acciones.sh y sesion-claude.py de esta carpeta: quedan donde están, editables; no se borran). No abre ni cierra MTMR.
++# puso la v2 (acciones.sh y sesion-claude.py de la raíz de v2/: quedan donde están, editables; no se borran). No abre ni cierra MTMR.
++# Este script puede estar en la raíz de v2/ o en revisiones/rev-N/: el estado (respaldos/) y esos dos archivos son siempre los de la raíz de v2/.
+ #
+ # Uso:  sh regresar-a-v1.sh              enseña lo que haría, sin tocar nada
+ #       sh regresar-a-v1.sh --aplicar    lo hace
+@@ -23,10 +24,12 @@
+ sha_items=@SHA_ITEMS@
+ anteriores="@ANTERIORES@"
+ touchbar="$HOME/touchbar"
++# La raíz de v2/: ahí deja actualizar-a-v2.sh su estado (respaldos/) y ahí están los archivos con candado, aunque este script esté en revisiones/rev-N/.
++raiz="$touchbar/mtmr/color/v2"
+ dir_mtmr="$HOME/Library/Application Support/MTMR"
+ items="$dir_mtmr/items.json"
+ manifiesto="$touchbar/instalador/instalado.sha256"
+-estado="${V2_ESTADO:-$aqui/respaldos/ULTIMO-APLICADO.txt}"
++estado="${V2_ESTADO:-$raiz/respaldos/ULTIMO-APLICADO.txt}"
+ 
+ modo=simular
+ case "${1:-}" in
+@@ -42,8 +45,9 @@
+ tiene_candado() { ls -lOd "$1" 2>/dev/null | awk '{print $5}' | grep -q uchg; }
+ huella() { shasum -a 256 "$1" 2>/dev/null | awk '{print $1}'; }
+ dato() { sed -n "s/^$1=//p" "$estado" | head -n 1; }
+-# actualizar-a-v2.sh empezó a reemplazar el preset y no llegó a terminar: el estado trae 'cambiando=items' y no trae 'listo=items'.
+-en_curso() { [ -f "$estado" ] && grep -qx "cambiando=$1" "$estado" && ! grep -qx "listo=$1" "$estado"; }
++# actualizar-a-v2.sh empezó a reemplazar el preset y no llegó a terminar: lo último que apuntó sobre él es 'cambiando=items', no 'listo=items'.
++# Se mira la ÚLTIMA de las dos líneas: en una actualización de una revisión a otra el estado ya trae el 'listo=items' de la aplicación anterior.
++en_curso() { [ -f "$estado" ] && [ "$(grep -x -e "cambiando=$1" -e "listo=$1" "$estado" | tail -n 1)" = "cambiando=$1" ]; }
+ 
+ haz() {
+   if [ "$modo" = aplicar ]; then
+--- a/construir_v2.py
++++ b/construir_v2.py
+@@ -366,8 +366,9 @@
+     with open(os.path.join(salida, "escenario-vista.json"), "w", encoding="utf-8") as f:
+         json.dump(escenario, f, ensure_ascii=False, indent=1)
+     if REV >= 2:
+-        estados = [("principal#%d" % (len(raiz.items) - 1), ["0:04 ▮▯▯▯▯▯▯▯", "1:47 ▮▮▮▮▯▯▯▯", "1:47‖▮▮▮▮▯▯▯▯", "3:31 ▮▮▮▮▮▮▮▮", "Spotify", "Dar permiso"]),
+-                   ("control/musica#%d" % (len(musica.items) - 1), ["0:04 ▮▯▯▯▯▯▯▯▯▯▯▯▯ 3:35", "1:47 ▮▮▮▮▮▮▯▯▯▯▯▯ 3:35", "1:47‖▮▮▮▮▮▮▯▯▯▯▯▯ 3:35", "3:31 ▮▮▮▮▮▮▮▮▮▮▮▮ 3:35", "Spotify", "Dar permiso"])]
++        # los textos son los que devuelve el guion de progreso (con sus espacios finos), sacados con un Spotify de mentira; así '0:04' no lleva celdas llenas
++        estados = [("principal#%d" % (len(raiz.items) - 1), ["0:04 \u2009\u200a▯▯▯▯▯▯▯▯", "1\u2009\u200a:47\u200a \u2009\u200a▮▮▮▮▯▯▯▯", "1\u2009\u200a:47\u200a‖▮▮▮▮▯▯▯▯", "3:31\u2009\u200a \u2009\u200a▮▮▮▮▮▮▮▮", "Spotify", "Dar permiso"]),
++                   ("control/musica#%d" % (len(musica.items) - 1), ["0:04 \u2009\u200a▯▯▯▯▯▯▯▯▯▯▯▯ 3:35", "1\u2009\u200a:47\u200a \u2009\u200a▮▮▮▮▮▮▯▯▯▯▯▯ 3:35", "1\u2009\u200a:47\u200a‖▮▮▮▮▮▮▯▯▯▯▯▯ 3:35", "3:31\u2009\u200a \u2009\u200a▮▮▮▮▮▮▮▮▮▮▮▮ 3:35", "Spotify", "Dar permiso"])]
+         for clave, titulos in estados:
+             nombre = "estados-" + ("principal" if clave.startswith("principal") else "panel") + ".json"
+             with open(os.path.join(salida, nombre), "w", encoding="utf-8") as f:

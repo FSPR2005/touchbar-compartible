@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Mantiene MTMR (la barra de la Touch Bar) siempre abierta: al iniciar sesión y cada 10 minutos
+     corre vigia-mtmr.sh, que la abre si no corre y la reinicia si su memoria pasa de 300 MB.
+     Se pausa creando el archivo PAUSA junto al script. Cómo instalarlo, pausarlo y quitarlo:
+     LEEME.md en ~/touchbar/instalador/siempre/. -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.vigia-mtmr</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>__CASA__/touchbar/instalador/siempre/vigia-mtmr.sh</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>600</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>LowPriorityIO</key>
+	<true/>
+</dict>
+</plist>

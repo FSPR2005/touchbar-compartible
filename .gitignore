@@ -1,0 +1,12 @@
+# Lo local de cada Mac: nunca se versiona
+config-local.json
+datos/
+respaldos/
+instalador/instalado.sha256
+instalador/MTMR-0.27.dmg
+instalador/MTMR.app/
+instalador/montaje/
+instalador/siempre/PAUSA
+mtmr/color/v2/compilados/
+__pycache__/
+.DS_Store

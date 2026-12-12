@@ -1,0 +1,531 @@
+[
+  {
+    "type": "escape",
+    "width": 56,
+    "align": "left"
+  },
+  {
+    "type": "appleScriptTitledButton",
+    "align": "left",
+    "refreshInterval": 5,
+    "source": {
+      "inline": "set cmd to \"/usr/bin/python3 -I -S -X pycache_prefix=__CASA__/Library/Caches/com.apple.python __CASA__/touchbar/scripts/claude-barra.py resumen\"\ntry\n\tset s to do shell script cmd as «class utf8»\non error\n\treturn {\"error\", \"error\"}\nend try\nset raya to character id 8211\nif s is \"\" then return {raya, \"listo\"}\nset aviso to (character id 9888) & (character id 65039)\nset etiqueta to \"listo\"\nif s contains (character id 10043) then set etiqueta to \"trabajando-\" & (((time of (current date)) mod 2) + 1)\nif (s contains aviso) or (s contains (character id 9888)) then set etiqueta to \"error\"\nif s contains (character id 9995) then set etiqueta to \"te-necesita\"\nreturn {s, etiqueta}"
+    },
+    "width": 132,
+    "image": {
+      "filePath": "__CASA__/touchbar/scripts/iconos/listo.png"
+    },
+    "alternativeImages": {
+      "trabajando-1": {
+        "filePath": "__CASA__/touchbar/scripts/iconos/trabajando-1.png"
+      },
+      "trabajando-2": {
+        "filePath": "__CASA__/touchbar/scripts/iconos/trabajando-2.png"
+      },
+      "te-necesita": {
+        "filePath": "__CASA__/touchbar/scripts/iconos/te-necesita.png"
+      },
+      "error": {
+        "filePath": "__CASA__/touchbar/scripts/iconos/error.png"
+      },
+      "listo": {
+        "filePath": "__CASA__/touchbar/scripts/iconos/listo.png"
+      }
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "shellScript",
+        "executablePath": "/bin/sh",
+        "shellArguments": [
+          "-c",
+          "/usr/local/bin/ir"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "title": "Claudes ▸",
+    "align": "left",
+    "items": [
+      {
+        "type": "escape",
+        "width": 56,
+        "align": "left"
+      },
+      {
+        "type": "close",
+        "align": "left"
+      },
+      {
+        "type": "appleScriptTitledButton",
+        "align": "left",
+        "refreshInterval": 3,
+        "source": {
+          "inline": "set cmd to \"/usr/bin/python3 -I -S -X pycache_prefix=__CASA__/Library/Caches/com.apple.python __CASA__/touchbar/scripts/claude-barra.py slot 1\"\ntry\n\tset s to do shell script cmd as «class utf8»\non error\n\treturn {\"error\", \"error\"}\nend try\nif s is \"\" then return {\"\", \"listo\"}\nset aviso to (character id 9888) & (character id 65039)\nset etiqueta to \"listo\"\nif s starts with (character id 10043) then set etiqueta to \"trabajando-\" & (((time of (current date)) mod 2) + 1)\nif (s starts with aviso) or (s starts with (character id 9888)) then set etiqueta to \"error\"\nif s starts with (character id 9995) then set etiqueta to \"te-necesita\"\nreturn {s, etiqueta}"
+        },
+        "image": {
+          "filePath": "__CASA__/touchbar/scripts/iconos/listo.png"
+        },
+        "alternativeImages": {
+          "trabajando-1": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/trabajando-1.png"
+          },
+          "trabajando-2": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/trabajando-2.png"
+          },
+          "te-necesita": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/te-necesita.png"
+          },
+          "error": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/error.png"
+          },
+          "listo": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/listo.png"
+          }
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/usr/bin/python3",
+            "shellArguments": [
+              "-I",
+              "-S",
+              "-X",
+              "pycache_prefix=__CASA__/Library/Caches/com.apple.python",
+              "__CASA__/touchbar/scripts/claude-barra.py",
+              "ir",
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "appleScriptTitledButton",
+        "align": "left",
+        "refreshInterval": 3,
+        "source": {
+          "inline": "set cmd to \"/usr/bin/python3 -I -S -X pycache_prefix=__CASA__/Library/Caches/com.apple.python __CASA__/touchbar/scripts/claude-barra.py slot 2\"\ntry\n\tset s to do shell script cmd as «class utf8»\non error\n\treturn {\"error\", \"error\"}\nend try\nif s is \"\" then return {\"\", \"listo\"}\nset aviso to (character id 9888) & (character id 65039)\nset etiqueta to \"listo\"\nif s starts with (character id 10043) then set etiqueta to \"trabajando-\" & (((time of (current date)) mod 2) + 1)\nif (s starts with aviso) or (s starts with (character id 9888)) then set etiqueta to \"error\"\nif s starts with (character id 9995) then set etiqueta to \"te-necesita\"\nreturn {s, etiqueta}"
+        },
+        "image": {
+          "filePath": "__CASA__/touchbar/scripts/iconos/listo.png"
+        },
+        "alternativeImages": {
+          "trabajando-1": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/trabajando-1.png"
+          },
+          "trabajando-2": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/trabajando-2.png"
+          },
+          "te-necesita": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/te-necesita.png"
+          },
+          "error": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/error.png"
+          },
+          "listo": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/listo.png"
+          }
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/usr/bin/python3",
+            "shellArguments": [
+              "-I",
+              "-S",
+              "-X",
+              "pycache_prefix=__CASA__/Library/Caches/com.apple.python",
+              "__CASA__/touchbar/scripts/claude-barra.py",
+              "ir",
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "appleScriptTitledButton",
+        "align": "left",
+        "refreshInterval": 3,
+        "source": {
+          "inline": "set cmd to \"/usr/bin/python3 -I -S -X pycache_prefix=__CASA__/Library/Caches/com.apple.python __CASA__/touchbar/scripts/claude-barra.py slot 3\"\ntry\n\tset s to do shell script cmd as «class utf8»\non error\n\treturn {\"error\", \"error\"}\nend try\nif s is \"\" then return {\"\", \"listo\"}\nset aviso to (character id 9888) & (character id 65039)\nset etiqueta to \"listo\"\nif s starts with (character id 10043) then set etiqueta to \"trabajando-\" & (((time of (current date)) mod 2) + 1)\nif (s starts with aviso) or (s starts with (character id 9888)) then set etiqueta to \"error\"\nif s starts with (character id 9995) then set etiqueta to \"te-necesita\"\nreturn {s, etiqueta}"
+        },
+        "image": {
+          "filePath": "__CASA__/touchbar/scripts/iconos/listo.png"
+        },
+        "alternativeImages": {
+          "trabajando-1": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/trabajando-1.png"
+          },
+          "trabajando-2": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/trabajando-2.png"
+          },
+          "te-necesita": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/te-necesita.png"
+          },
+          "error": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/error.png"
+          },
+          "listo": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/listo.png"
+          }
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/usr/bin/python3",
+            "shellArguments": [
+              "-I",
+              "-S",
+              "-X",
+              "pycache_prefix=__CASA__/Library/Caches/com.apple.python",
+              "__CASA__/touchbar/scripts/claude-barra.py",
+              "ir",
+              "3"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "appleScriptTitledButton",
+        "align": "left",
+        "refreshInterval": 3,
+        "source": {
+          "inline": "set cmd to \"/usr/bin/python3 -I -S -X pycache_prefix=__CASA__/Library/Caches/com.apple.python __CASA__/touchbar/scripts/claude-barra.py slot 4\"\ntry\n\tset s to do shell script cmd as «class utf8»\non error\n\treturn {\"error\", \"error\"}\nend try\nif s is \"\" then return {\"\", \"listo\"}\nset aviso to (character id 9888) & (character id 65039)\nset etiqueta to \"listo\"\nif s starts with (character id 10043) then set etiqueta to \"trabajando-\" & (((time of (current date)) mod 2) + 1)\nif (s starts with aviso) or (s starts with (character id 9888)) then set etiqueta to \"error\"\nif s starts with (character id 9995) then set etiqueta to \"te-necesita\"\nreturn {s, etiqueta}"
+        },
+        "image": {
+          "filePath": "__CASA__/touchbar/scripts/iconos/listo.png"
+        },
+        "alternativeImages": {
+          "trabajando-1": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/trabajando-1.png"
+          },
+          "trabajando-2": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/trabajando-2.png"
+          },
+          "te-necesita": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/te-necesita.png"
+          },
+          "error": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/error.png"
+          },
+          "listo": {
+            "filePath": "__CASA__/touchbar/scripts/iconos/listo.png"
+          }
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/usr/bin/python3",
+            "shellArguments": [
+              "-I",
+              "-S",
+              "-X",
+              "pycache_prefix=__CASA__/Library/Caches/com.apple.python",
+              "__CASA__/touchbar/scripts/claude-barra.py",
+              "ir",
+              "4"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "shellScriptTitledButton",
+    "align": "left",
+    "width": 130,
+    "refreshInterval": 10,
+    "source": {
+      "inline": "/usr/bin/python3 -I -S -X pycache_prefix=__CASA__/Library/Caches/com.apple.python __CASA__/touchbar/scripts/ram.py"
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "shellScript",
+        "executablePath": "/usr/bin/python3",
+        "shellArguments": [
+          "-I",
+          "-S",
+          "-X",
+          "pycache_prefix=__CASA__/Library/Caches/com.apple.python",
+          "__CASA__/touchbar/scripts/ram.py",
+          "detalle"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "title": "Control ▸",
+    "align": "left",
+    "items": [
+      {
+        "type": "escape",
+        "width": 56,
+        "align": "left"
+      },
+      {
+        "type": "close",
+        "align": "left"
+      },
+      {
+        "type": "brightnessDown",
+        "align": "left",
+        "width": 34,
+        "bordered": false
+      },
+      {
+        "type": "brightnessUp",
+        "align": "left",
+        "width": 34,
+        "bordered": false
+      },
+      {
+        "type": "staticButton",
+        "title": "🔊",
+        "align": "left",
+        "width": 34,
+        "bordered": false,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "hidKey",
+            "keycode": 7
+          }
+        ]
+      },
+      {
+        "type": "volumeDown",
+        "align": "left",
+        "width": 34,
+        "bordered": false
+      },
+      {
+        "type": "volumeUp",
+        "align": "left",
+        "width": 34,
+        "bordered": false
+      },
+      {
+        "type": "staticButton",
+        "title": "🌓 Modo oscuro",
+        "align": "left",
+        "width": 136,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/usr/bin/osascript",
+            "shellArguments": [
+              "-e",
+              "tell application \"System Events\" to tell appearance preferences to set dark mode to not dark mode"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "🔒 Bloquear",
+        "align": "left",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/usr/bin/osascript",
+            "shellArguments": [
+              "-e",
+              "tell application \"System Events\" to key code 12 using {control down, command down}"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "title": "Capturas ▸",
+    "align": "left",
+    "items": [
+      {
+        "type": "escape",
+        "width": 56,
+        "align": "left"
+      },
+      {
+        "type": "close",
+        "align": "left"
+      },
+      {
+        "type": "staticButton",
+        "title": "Área → portapapeles",
+        "align": "left",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/usr/bin/osascript",
+            "shellArguments": [
+              "-e",
+              "tell application \"System Events\" to key code 21 using {control down, shift down, command down}"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "Área → archivo",
+        "align": "left",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/usr/bin/osascript",
+            "shellArguments": [
+              "-e",
+              "tell application \"System Events\" to key code 21 using {shift down, command down}"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "Ventana",
+        "align": "left",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/usr/bin/osascript",
+            "shellArguments": [
+              "-e",
+              "tell application \"System Events\"",
+              "-e",
+              "key code 21 using {shift down, command down}",
+              "-e",
+              "delay 0.5",
+              "-e",
+              "key code 49",
+              "-e",
+              "end tell"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "Pantalla",
+        "align": "left",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/usr/bin/osascript",
+            "shellArguments": [
+              "-e",
+              "tell application \"System Events\" to key code 20 using {shift down, command down}"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "Grabar",
+        "align": "left",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/usr/bin/osascript",
+            "shellArguments": [
+              "-e",
+              "tell application \"System Events\" to key code 23 using {shift down, command down}"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "staticButton",
+    "title": "😀",
+    "align": "left",
+    "width": 44,
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "shellScript",
+        "executablePath": "/usr/bin/osascript",
+        "shellArguments": [
+          "-e",
+          "tell application \"System Events\" to key code 49 using {control down, command down}"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "staticButton",
+    "title": "Forzar",
+    "align": "left",
+    "width": 66,
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "shellScript",
+        "executablePath": "/usr/bin/osascript",
+        "shellArguments": [
+          "-e",
+          "tell application \"System Events\" to key code 53 using {option down, command down}"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "appleScriptTitledButton",
+    "align": "center",
+    "refreshInterval": 5,
+    "source": {
+      "inline": "set nota to character id 9834\nset pausa to character id 9208\nset raya to character id 8211\nset puntos to character id 8230\ntry\n\tif application id \"com.spotify.client\" is not running then return nota\n\twith timeout of 3 seconds\n\t\ttell application id \"com.spotify.client\"\n\t\t\tset reproduciendo to (player state is playing)\n\t\t\tset cancion to (artist of current track) & \" \" & raya & \" \" & (name of current track)\n\t\tend tell\n\tend timeout\non error\n\treturn nota\nend try\nif (count of characters of cancion) > 16 then set cancion to (text 1 thru 15 of cancion) & puntos\nif reproduciendo then return nota & \" \" & cancion\nreturn pausa & \" \" & cancion"
+    },
+    "width": 150,
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "shellScript",
+        "executablePath": "/usr/bin/osascript",
+        "shellArguments": [
+          "-e",
+          "if application id \"com.spotify.client\" is running then tell application id \"com.spotify.client\" to playpause"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "staticButton",
+    "title": "⏭",
+    "align": "center",
+    "width": 40,
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "shellScript",
+        "executablePath": "/usr/bin/osascript",
+        "shellArguments": [
+          "-e",
+          "if application id \"com.spotify.client\" is running then tell application id \"com.spotify.client\" to next track"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "exitTouchbar",
+    "title": "Salir",
+    "width": 56,
+    "align": "right"
+  }
+]

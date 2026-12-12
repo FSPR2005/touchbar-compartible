@@ -1,0 +1,1564 @@
+{
+  "version": "v3",
+  "ancho_barra": 1085,
+  "parametros": {
+    "refresco_ranuras": 1,
+    "p1": true,
+    "clear_cierre_en_claudes": false,
+    "va": "no",
+    "chrome_ranura2": "Insta",
+    "registrar_claudes": false,
+    "doble_toque": false,
+    "nombres_de_sesiones": "trabajo",
+    "candado_s": 1.5,
+    "registro_app_s": 3,
+    "doble_toque_s": 2,
+    "color_ranuras": "#8A5B00",
+    "perfil_chrome": "",
+    "muequito_ejecuciones": 20,
+    "guardian_ejecuciones": 30,
+    "claudes_ejecuciones": 1200,
+    "seguidas_registro": 3,
+    "barra": "__CASA__/touchbar/mtmr/color/v3/claude-barra.py"
+  },
+  "sitio": {
+    "accion": "sitio-instagram",
+    "url": "https://www.instagram.com/",
+    "etiqueta": "Insta"
+  },
+  "ram": {
+    "guardian": "__CASA__/touchbar/scripts/ram.py",
+    "liberar": "__CASA__/touchbar/mtmr/color/v3/ram.py"
+  },
+  "claude_barra": {
+    "modo": "trabajo",
+    "usa": "__CASA__/touchbar/mtmr/color/v3/claude-barra.py",
+    "huella_original": "05966f35776d0f5d720f1392403818680b5c3cb1e306976df9d3a4c9e09fca7f",
+    "copia": "__CASA__/touchbar/mtmr/color/v3/claude-barra.py",
+    "huella_copia": "0797b74d86104ee8a80cbf40d7c836a03ceafd6dafb7336d6250ebd8136872b8"
+  },
+  "barras": [
+    {
+      "ruta": "principal",
+      "lugar": "barra",
+      "panel": false,
+      "botones": [
+        {
+          "clave": "principal/esc",
+          "tipo": "escape",
+          "align": "left",
+          "ancho": 48,
+          "fondo": "#2B2D33",
+          "refresco": null,
+          "textos": [],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "0",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "0"
+        },
+        {
+          "clave": "principal/muequito",
+          "tipo": "appleScriptTitledButton",
+          "align": "left",
+          "ancho": 124,
+          "fondo": "#92432C",
+          "refresco": 0.5,
+          "textos": [
+            "✻3 💤1"
+          ],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "1",
+          "botones": [
+            "ir.barra"
+          ],
+          "por_modo": null,
+          "guion": "principal-muequito",
+          "ruta_json": "1"
+        },
+        {
+          "clave": "principal/g-claudes",
+          "tipo": "group",
+          "align": "left",
+          "ancho": 110,
+          "fondo": null,
+          "refresco": null,
+          "textos": [
+            "🟧 Claudes ▸"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "2",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "titulo": "🟧 Claudes ▸",
+          "ruta_json": "2"
+        },
+        {
+          "clave": "principal/memoria",
+          "tipo": "appleScriptTitledButton",
+          "align": "left",
+          "ancho": 100,
+          "fondo": "#1D3A45",
+          "refresco": 1,
+          "textos": [
+            "RAM OK",
+            "Liberar"
+          ],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "3",
+          "botones": [
+            "liberar.barra"
+          ],
+          "por_modo": null,
+          "guion": "principal-guardian",
+          "textos_error": [
+            "RAM sin datos"
+          ],
+          "ruta_json": "3"
+        },
+        {
+          "clave": "principal/g-control",
+          "tipo": "group",
+          "align": "left",
+          "ancho": 110,
+          "fondo": null,
+          "refresco": null,
+          "textos": [
+            "🟦 Control ▸"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "4",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "titulo": "🟦 Control ▸",
+          "ruta_json": "4"
+        },
+        {
+          "clave": "principal/ranura1",
+          "tipo": "appleScriptTitledButton",
+          "align": "center",
+          "ancho": 76,
+          "fondo": "#8A5B00",
+          "refresco": 1,
+          "textos": [
+            "/clear",
+            "📋 Área"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": null,
+          "botones": [
+            "cap-area-portapapeles.barra",
+            "claude-clear.barra"
+          ],
+          "por_modo": {
+            "terminal": {
+              "texto": "/clear",
+              "icono": null,
+              "boton": "claude-clear.barra"
+            },
+            "chrome": {
+              "texto": "📋 Área",
+              "icono": null,
+              "boton": "cap-area-portapapeles.barra"
+            },
+            "otra": {
+              "texto": "📋 Área",
+              "icono": null,
+              "boton": "cap-area-portapapeles.barra"
+            }
+          },
+          "guion": "principal-ranura-1",
+          "ruta_json": "5"
+        },
+        {
+          "clave": "principal/ranura2",
+          "tipo": "appleScriptTitledButton",
+          "align": "center",
+          "ancho": 74,
+          "fondo": "#8A5B00",
+          "refresco": 1,
+          "textos": [
+            "Chrome",
+            "Cierre",
+            "Insta"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": null,
+          "botones": [
+            "claude-cierre.barra",
+            "ir-chrome.barra",
+            "sitio-instagram.barra"
+          ],
+          "por_modo": {
+            "terminal": {
+              "texto": "Cierre",
+              "icono": null,
+              "boton": "claude-cierre.barra"
+            },
+            "chrome": {
+              "texto": "Insta",
+              "icono": null,
+              "boton": "sitio-instagram.barra"
+            },
+            "otra": {
+              "texto": "Chrome",
+              "icono": null,
+              "boton": "ir-chrome.barra"
+            }
+          },
+          "guion": "principal-ranura-2",
+          "ruta_json": "6"
+        },
+        {
+          "clave": "principal/ranura3",
+          "tipo": "appleScriptTitledButton",
+          "align": "center",
+          "ancho": 59,
+          "fondo": "#8A5B00",
+          "refresco": 1,
+          "textos": [],
+          "con_icono": true,
+          "heredado": false,
+          "rev2": null,
+          "botones": [
+            "ir-chrome.barra",
+            "ir-terminal.barra"
+          ],
+          "por_modo": {
+            "terminal": {
+              "texto": null,
+              "icono": "ir-chrome",
+              "boton": "ir-chrome.barra"
+            },
+            "chrome": {
+              "texto": null,
+              "icono": "ir-terminal",
+              "boton": "ir-terminal.barra"
+            },
+            "otra": {
+              "texto": null,
+              "icono": "ir-terminal",
+              "boton": "ir-terminal.barra"
+            }
+          },
+          "guion": "principal-ranura-3",
+          "ruta_json": "7"
+        },
+        {
+          "clave": "principal/anterior",
+          "tipo": "staticButton",
+          "align": "center",
+          "ancho": 40,
+          "fondo": "#12843C",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "7",
+          "botones": [
+            "musica-anterior.barra"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "8"
+        },
+        {
+          "clave": "principal/atras10",
+          "tipo": "staticButton",
+          "align": "center",
+          "ancho": 40,
+          "fondo": "#0E5A2B",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "8",
+          "botones": [
+            "musica-saltar:-10.barra"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "9"
+        },
+        {
+          "clave": "principal/playpause",
+          "tipo": "staticButton",
+          "align": "center",
+          "ancho": 40,
+          "fondo": "#12843C",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "9",
+          "botones": [
+            "musica.barra"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "10"
+        },
+        {
+          "clave": "principal/adelante10",
+          "tipo": "staticButton",
+          "align": "center",
+          "ancho": 40,
+          "fondo": "#0E5A2B",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "10",
+          "botones": [
+            "musica-saltar:10.barra"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "11"
+        },
+        {
+          "clave": "principal/siguiente",
+          "tipo": "staticButton",
+          "align": "center",
+          "ancho": 40,
+          "fondo": "#12843C",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "11",
+          "botones": [
+            "musica-siguiente.barra"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "12"
+        },
+        {
+          "clave": "principal/progreso",
+          "tipo": "appleScriptTitledButton",
+          "align": "center",
+          "ancho": 136,
+          "fondo": "#0C3F20",
+          "refresco": 0.7,
+          "textos": [
+            "1:47 ▮▮▮▮▯▯▯▯"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "12",
+          "botones": [
+            "musica-progreso.barra"
+          ],
+          "por_modo": null,
+          "guion": "principal-musica-progreso",
+          "contenido_rev2": 112.52,
+          "ruta_json": "13"
+        }
+      ]
+    },
+    {
+      "ruta": "claudes",
+      "lugar": "claudes",
+      "panel": true,
+      "botones": [
+        {
+          "clave": "claudes/esc",
+          "tipo": "escape",
+          "align": "left",
+          "ancho": 48,
+          "fondo": "#2B2D33",
+          "refresco": null,
+          "textos": [],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "2.0",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "2.0"
+        },
+        {
+          "clave": "claudes/cerrar",
+          "tipo": "close",
+          "align": "left",
+          "ancho": 30,
+          "fondo": "#2B2D33",
+          "refresco": null,
+          "textos": [],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "2.1",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "2.1"
+        },
+        {
+          "clave": "claudes/lugar1",
+          "tipo": "appleScriptTitledButton",
+          "align": "left",
+          "ancho": 155,
+          "fondo": "#92432C",
+          "refresco": 0.5,
+          "textos": [
+            "✻ touchbar·2"
+          ],
+          "con_icono": true,
+          "heredado": false,
+          "rev2": "2.2",
+          "botones": [
+            "ir-lugar:1.claudes"
+          ],
+          "por_modo": null,
+          "guion": "claudes-lugar-1",
+          "ruta_json": "2.2"
+        },
+        {
+          "clave": "claudes/lugar2",
+          "tipo": "appleScriptTitledButton",
+          "align": "left",
+          "ancho": 155,
+          "fondo": "#92432C",
+          "refresco": 0.5,
+          "textos": [
+            "💤 notas·3"
+          ],
+          "con_icono": true,
+          "heredado": false,
+          "rev2": "2.3",
+          "botones": [
+            "ir-lugar:2.claudes"
+          ],
+          "por_modo": null,
+          "guion": "claudes-lugar-2",
+          "ruta_json": "2.3"
+        },
+        {
+          "clave": "claudes/lugar3",
+          "tipo": "appleScriptTitledButton",
+          "align": "left",
+          "ancho": 155,
+          "fondo": "#92432C",
+          "refresco": 0.5,
+          "textos": [
+            "✋ trabajo·5"
+          ],
+          "con_icono": true,
+          "heredado": false,
+          "rev2": "2.4",
+          "botones": [
+            "ir-lugar:3.claudes"
+          ],
+          "por_modo": null,
+          "guion": "claudes-lugar-3",
+          "ruta_json": "2.4"
+        },
+        {
+          "clave": "claudes/lugar4",
+          "tipo": "appleScriptTitledButton",
+          "align": "left",
+          "ancho": 155,
+          "fondo": "#92432C",
+          "refresco": 0.5,
+          "textos": [
+            "libre"
+          ],
+          "con_icono": true,
+          "heredado": false,
+          "rev2": "2.5",
+          "botones": [
+            "ir-lugar:4.claudes"
+          ],
+          "por_modo": null,
+          "guion": "claudes-lugar-4",
+          "ruta_json": "2.5"
+        },
+        {
+          "clave": "claudes/effort",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 76,
+          "fondo": "#92432C",
+          "refresco": null,
+          "textos": [
+            "/effort"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": null,
+          "botones": [
+            "claude-effort.claudes"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "2.6"
+        },
+        {
+          "clave": "claudes/model",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 78,
+          "fondo": "#92432C",
+          "refresco": null,
+          "textos": [
+            "/model"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": null,
+          "botones": [
+            "claude-model.claudes"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "2.7"
+        },
+        {
+          "clave": "claudes/opus",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 85,
+          "fondo": "#92432C",
+          "refresco": null,
+          "textos": [
+            "Opus 5.5"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": null,
+          "botones": [
+            "claude-opus.claudes"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "2.8"
+        },
+        {
+          "clave": "claudes/goal",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 76,
+          "fondo": "#92432C",
+          "refresco": null,
+          "textos": [
+            "🎯 Goal"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": null,
+          "botones": [
+            "claude-goal.claudes"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "2.9"
+        }
+      ]
+    },
+    {
+      "ruta": "control",
+      "lugar": "control",
+      "panel": true,
+      "botones": [
+        {
+          "clave": "control/esc",
+          "tipo": "escape",
+          "align": "left",
+          "ancho": 48,
+          "fondo": "#2B2D33",
+          "refresco": null,
+          "textos": [],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "4.0",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.0"
+        },
+        {
+          "clave": "control/cerrar",
+          "tipo": "close",
+          "align": "left",
+          "ancho": 30,
+          "fondo": "#2B2D33",
+          "refresco": null,
+          "textos": [],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "4.1",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.1"
+        },
+        {
+          "clave": "control/luz-menos",
+          "tipo": "illuminationDown",
+          "align": "left",
+          "ancho": 52,
+          "fondo": "#1F4E9E",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": false,
+          "rev2": "4.2",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.2"
+        },
+        {
+          "clave": "control/luz-mas",
+          "tipo": "illuminationUp",
+          "align": "left",
+          "ancho": 52,
+          "fondo": "#1F4E9E",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": false,
+          "rev2": "4.3",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.3"
+        },
+        {
+          "clave": "control/silencio",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 52,
+          "fondo": "#1F4E9E",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": false,
+          "rev2": "4.4",
+          "botones": [
+            "silencio.control"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.4"
+        },
+        {
+          "clave": "control/oscuro",
+          "tipo": "appleScriptTitledButton",
+          "align": "left",
+          "ancho": 115,
+          "fondo": "#173B78",
+          "refresco": 3,
+          "textos": [
+            "Oscuro"
+          ],
+          "con_icono": true,
+          "heredado": false,
+          "rev2": "4.5",
+          "botones": [
+            "modo-oscuro.control"
+          ],
+          "por_modo": null,
+          "guion": "control-luz-oscuro",
+          "ruta_json": "4.5"
+        },
+        {
+          "clave": "control/wifi",
+          "tipo": "appleScriptTitledButton",
+          "align": "left",
+          "ancho": 99,
+          "fondo": "#173B78",
+          "refresco": 3,
+          "textos": [
+            "Wi-Fi"
+          ],
+          "con_icono": true,
+          "heredado": false,
+          "rev2": "4.6",
+          "botones": [
+            "wifi.control"
+          ],
+          "por_modo": null,
+          "guion": "control-luz-wifi",
+          "ruta_json": "4.6"
+        },
+        {
+          "clave": "control/despierto",
+          "tipo": "appleScriptTitledButton",
+          "align": "left",
+          "ancho": 130,
+          "fondo": "#173B78",
+          "refresco": 3,
+          "textos": [
+            "Despierto"
+          ],
+          "con_icono": true,
+          "heredado": false,
+          "rev2": "4.7",
+          "botones": [
+            "despierto.control"
+          ],
+          "por_modo": null,
+          "guion": "control-luz-despierto",
+          "ruta_json": "4.7"
+        },
+        {
+          "clave": "control/candado",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 52,
+          "fondo": "#1F4E9E",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": false,
+          "rev2": "4.8",
+          "botones": [
+            "bloquear.control"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.8"
+        },
+        {
+          "clave": "control/g-musica",
+          "tipo": "group",
+          "align": "left",
+          "ancho": 120,
+          "fondo": null,
+          "refresco": null,
+          "textos": [
+            "🟩 Música ▸"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "4.9",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "titulo": "🟩 Música ▸",
+          "ruta_json": "4.9"
+        },
+        {
+          "clave": "control/g-mas",
+          "tipo": "group",
+          "align": "left",
+          "ancho": 119,
+          "fondo": null,
+          "refresco": null,
+          "textos": [
+            "Más ▸"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "4.10",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "titulo": "Más ▸",
+          "ruta_json": "4.10"
+        },
+        {
+          "clave": "control/g-capturas",
+          "tipo": "group",
+          "align": "left",
+          "ancho": 128,
+          "fondo": null,
+          "refresco": null,
+          "textos": [
+            "🟪 Capturas ▸"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": "5",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "titulo": "🟪 Capturas ▸",
+          "ruta_json": "4.11"
+        }
+      ]
+    },
+    {
+      "ruta": "control/musica",
+      "lugar": "musica",
+      "panel": true,
+      "botones": [
+        {
+          "clave": "control/musica/esc",
+          "tipo": "escape",
+          "align": "left",
+          "ancho": 48,
+          "fondo": "#2B2D33",
+          "refresco": null,
+          "textos": [],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "4.9.0",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.9.0"
+        },
+        {
+          "clave": "control/musica/cerrar",
+          "tipo": "close",
+          "align": "left",
+          "ancho": 30,
+          "fondo": "#2B2D33",
+          "refresco": null,
+          "textos": [],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "4.9.1",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.9.1"
+        },
+        {
+          "clave": "control/musica/anterior",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 44,
+          "fondo": "#12843C",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "4.9.2",
+          "botones": [
+            "musica-anterior.musica"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.9.2"
+        },
+        {
+          "clave": "control/musica/atras30",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 44,
+          "fondo": "#0E5A2B",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "4.9.3",
+          "botones": [
+            "musica-saltar:-30.musica"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.9.3"
+        },
+        {
+          "clave": "control/musica/atras10",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 44,
+          "fondo": "#0E5A2B",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "4.9.4",
+          "botones": [
+            "musica-saltar:-10.musica"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.9.4"
+        },
+        {
+          "clave": "control/musica/playpause",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 44,
+          "fondo": "#12843C",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "4.9.5",
+          "botones": [
+            "musica.musica"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.9.5"
+        },
+        {
+          "clave": "control/musica/adelante10",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 44,
+          "fondo": "#0E5A2B",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "4.9.6",
+          "botones": [
+            "musica-saltar:10.musica"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.9.6"
+        },
+        {
+          "clave": "control/musica/adelante30",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 44,
+          "fondo": "#0E5A2B",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "4.9.7",
+          "botones": [
+            "musica-saltar:30.musica"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.9.7"
+        },
+        {
+          "clave": "control/musica/siguiente",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 44,
+          "fondo": "#12843C",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "4.9.8",
+          "botones": [
+            "musica-siguiente.musica"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.9.8"
+        },
+        {
+          "clave": "control/musica/aleatorio",
+          "tipo": "appleScriptTitledButton",
+          "align": "left",
+          "ancho": 44,
+          "fondo": "#0E5A2B",
+          "refresco": 3,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "4.9.9",
+          "botones": [
+            "musica-aleatorio.musica"
+          ],
+          "por_modo": null,
+          "guion": "musica-aleatorio",
+          "ruta_json": "4.9.9"
+        },
+        {
+          "clave": "control/musica/repetir",
+          "tipo": "appleScriptTitledButton",
+          "align": "left",
+          "ancho": 44,
+          "fondo": "#0E5A2B",
+          "refresco": 3,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "4.9.10",
+          "botones": [
+            "musica-repetir.musica"
+          ],
+          "por_modo": null,
+          "guion": "musica-repetir",
+          "ruta_json": "4.9.10"
+        },
+        {
+          "clave": "control/musica/vol-menos",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 44,
+          "fondo": "#0E5A2B",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "4.9.11",
+          "botones": [
+            "musica-vol-menos.musica"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.9.11"
+        },
+        {
+          "clave": "control/musica/vol-mas",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 44,
+          "fondo": "#0E5A2B",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "4.9.12",
+          "botones": [
+            "musica-vol-mas.musica"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.9.12"
+        },
+        {
+          "clave": "control/musica/abrir",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 64,
+          "fondo": "#12843C",
+          "refresco": null,
+          "textos": [
+            "Abrir"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "4.9.13",
+          "botones": [
+            "musica-abrir.musica"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.9.13"
+        },
+        {
+          "clave": "control/musica/titulo",
+          "tipo": "appleScriptTitledButton",
+          "align": "left",
+          "ancho": 132,
+          "fondo": "#0C3F20",
+          "refresco": 0.5,
+          "textos": [
+            "Ella Baila So",
+            "Spotify",
+            "Dar permiso"
+          ],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "4.9.14",
+          "botones": [
+            "musica-titulo.musica"
+          ],
+          "por_modo": null,
+          "guion": "musica-titulo",
+          "ruta_json": "4.9.14"
+        },
+        {
+          "clave": "control/musica/progreso",
+          "tipo": "appleScriptTitledButton",
+          "align": "left",
+          "ancho": 207,
+          "fondo": "#0C3F20",
+          "refresco": 0.7,
+          "textos": [
+            "1:47 ▮▮▮▮▮▮▯▯▯▯▯▯ 3:35"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "4.9.15",
+          "botones": [
+            "musica-progreso.musica"
+          ],
+          "por_modo": null,
+          "guion": "musica-progreso-panel",
+          "contenido_rev2": 184.78,
+          "ruta_json": "4.9.15"
+        }
+      ]
+    },
+    {
+      "ruta": "control/mas",
+      "lugar": "mas",
+      "panel": true,
+      "botones": [
+        {
+          "clave": "control/mas/esc",
+          "tipo": "escape",
+          "align": "left",
+          "ancho": 48,
+          "fondo": "#2B2D33",
+          "refresco": null,
+          "textos": [],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "4.10.0",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.10.0"
+        },
+        {
+          "clave": "control/mas/cerrar",
+          "tipo": "close",
+          "align": "left",
+          "ancho": 30,
+          "fondo": "#2B2D33",
+          "refresco": null,
+          "textos": [],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "4.10.1",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.10.1"
+        },
+        {
+          "clave": "control/mas/mission-control",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 127,
+          "fondo": "#2D4A6D",
+          "refresco": null,
+          "textos": [
+            "Mission Control"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": "4.10.2",
+          "botones": [
+            "mission-control.mas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.10.2"
+        },
+        {
+          "clave": "control/mas/launchpad",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 122,
+          "fondo": "#2D4A6D",
+          "refresco": null,
+          "textos": [
+            "🚀 Launchpad"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": "4.10.3",
+          "botones": [
+            "launchpad.mas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.10.3"
+        },
+        {
+          "clave": "control/mas/escritorio",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 110,
+          "fondo": "#2D4A6D",
+          "refresco": null,
+          "textos": [
+            "🖥 Escritorio"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": "4.10.4",
+          "botones": [
+            "escritorio.mas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.10.4"
+        },
+        {
+          "clave": "control/mas/protector",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 110,
+          "fondo": "#2D4A6D",
+          "refresco": null,
+          "textos": [
+            "🌌 Protector"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": "4.10.5",
+          "botones": [
+            "protector.mas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.10.5"
+        },
+        {
+          "clave": "control/mas/pantalla",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 153,
+          "fondo": "#2D4A6D",
+          "refresco": null,
+          "textos": [
+            "🌑 Apagar pantalla"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": "4.10.6",
+          "botones": [
+            "pantalla.mas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.10.6"
+        },
+        {
+          "clave": "control/mas/dormir",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 92,
+          "fondo": "#2D4A6D",
+          "refresco": null,
+          "textos": [
+            "😴 Dormir"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": "4.10.7",
+          "botones": [
+            "dormir.mas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.10.7"
+        },
+        {
+          "clave": "control/mas/emoji",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 82,
+          "fondo": "#2D4A6D",
+          "refresco": null,
+          "textos": [
+            "😀 Emoji"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": "4.10.8",
+          "botones": [
+            "emoji.mas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.10.8"
+        },
+        {
+          "clave": "control/mas/forzar",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 64,
+          "fondo": "#B3262C",
+          "refresco": null,
+          "textos": [
+            "Forzar"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": "6",
+          "botones": [
+            "forzar.mas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.10.9"
+        },
+        {
+          "clave": "control/mas/salir",
+          "tipo": "exitTouchbar",
+          "align": "left",
+          "ancho": 67,
+          "fondo": "#3A3C42",
+          "refresco": null,
+          "textos": [
+            "⏏ Salir"
+          ],
+          "con_icono": false,
+          "heredado": false,
+          "rev2": "4.10.9",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.10.10"
+        }
+      ]
+    },
+    {
+      "ruta": "control/capturas",
+      "lugar": "capturas",
+      "panel": true,
+      "botones": [
+        {
+          "clave": "control/capturas/esc",
+          "tipo": "escape",
+          "align": "left",
+          "ancho": 48,
+          "fondo": "#2B2D33",
+          "refresco": null,
+          "textos": [],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "5.0",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.11.0"
+        },
+        {
+          "clave": "control/capturas/cerrar",
+          "tipo": "close",
+          "align": "left",
+          "ancho": 30,
+          "fondo": "#2B2D33",
+          "refresco": null,
+          "textos": [],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "5.1",
+          "botones": [],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.11.1"
+        },
+        {
+          "clave": "control/capturas/cap-area",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 62,
+          "fondo": "#5B34B8",
+          "refresco": null,
+          "textos": [
+            "Área"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "5.2",
+          "botones": [
+            "cap-area.capturas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.11.2"
+        },
+        {
+          "clave": "control/capturas/cap-area-portapapeles",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 87,
+          "fondo": "#472A8F",
+          "refresco": null,
+          "textos": [
+            "📋 Área"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "5.3",
+          "botones": [
+            "cap-area-portapapeles.capturas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.11.3"
+        },
+        {
+          "clave": "control/capturas/cap-ventana",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 86,
+          "fondo": "#5B34B8",
+          "refresco": null,
+          "textos": [
+            "Ventana"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "5.4",
+          "botones": [
+            "cap-ventana.capturas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.11.4"
+        },
+        {
+          "clave": "control/capturas/cap-ventana-portapapeles",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 52,
+          "fondo": "#472A8F",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "5.5",
+          "botones": [
+            "cap-ventana-portapapeles.capturas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.11.5"
+        },
+        {
+          "clave": "control/capturas/cap-pantalla",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 84,
+          "fondo": "#5B34B8",
+          "refresco": null,
+          "textos": [
+            "Pantalla"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "5.6",
+          "botones": [
+            "cap-pantalla.capturas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.11.6"
+        },
+        {
+          "clave": "control/capturas/cap-pantalla-portapapeles",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 52,
+          "fondo": "#472A8F",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "5.7",
+          "botones": [
+            "cap-pantalla-portapapeles.capturas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.11.7"
+        },
+        {
+          "clave": "control/capturas/cap-grabar",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 103,
+          "fondo": "#5B34B8",
+          "refresco": null,
+          "textos": [
+            "🎥 Grabar"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "5.8",
+          "botones": [
+            "cap-grabar.capturas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.11.8"
+        },
+        {
+          "clave": "control/capturas/cap-touchbar",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 124,
+          "fondo": "#3A2578",
+          "refresco": null,
+          "textos": [
+            "📱 Touch Bar"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "5.9",
+          "botones": [
+            "cap-touchbar.capturas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.11.9"
+        },
+        {
+          "clave": "control/capturas/cap-carpeta",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 110,
+          "fondo": "#3A2578",
+          "refresco": null,
+          "textos": [
+            "📂 Carpeta"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "5.10",
+          "botones": [
+            "cap-carpeta.capturas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.11.10"
+        },
+        {
+          "clave": "control/capturas/cap-ultima",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 99,
+          "fondo": "#3A2578",
+          "refresco": null,
+          "textos": [
+            "🖼 Última"
+          ],
+          "con_icono": false,
+          "heredado": true,
+          "rev2": "5.11",
+          "botones": [
+            "cap-ultima.capturas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.11.11"
+        },
+        {
+          "clave": "control/capturas/medidor-color",
+          "tipo": "staticButton",
+          "align": "left",
+          "ancho": 52,
+          "fondo": "#3A2578",
+          "refresco": null,
+          "textos": [],
+          "con_icono": true,
+          "heredado": true,
+          "rev2": "5.12",
+          "botones": [
+            "medidor-color.capturas"
+          ],
+          "por_modo": null,
+          "guion": null,
+          "ruta_json": "4.11.12"
+        }
+      ]
+    }
+  ]
+}

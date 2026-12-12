@@ -1,0 +1,56 @@
+{
+ "principal#1": {
+  "titulo": "✻3 💤1",
+  "icono": "trabajando-1"
+ },
+ "principal#3": {
+  "titulo": "RAM OK",
+  "icono": "chip-ok"
+ },
+ "principal#12": {
+  "titulo": "1:47 ▮▮▮▮▯▯▯▯"
+ },
+ "claudes#2": {
+  "titulo": "✻ biblioteca·2",
+  "icono": "trabajando-1"
+ },
+ "claudes#3": {
+  "titulo": "💤 biblioteca·3",
+  "icono": "listo-1"
+ },
+ "claudes#4": {
+  "titulo": "✋ contexto",
+  "icono": "te-necesita-1"
+ },
+ "claudes#5": {
+  "titulo": "libre",
+  "icono": "vacio"
+ },
+ "control#5": {
+  "titulo": "Oscuro",
+  "icono": "luz-on"
+ },
+ "control#6": {
+  "titulo": "Wi-Fi",
+  "icono": "luz-on"
+ },
+ "control#7": {
+  "titulo": "Despierto",
+  "icono": "luz-off"
+ },
+ "control/musica#9": {
+  "titulo": "​",
+  "icono": "aleatorio-on"
+ },
+ "control/musica#10": {
+  "titulo": "​",
+  "icono": "repetir-off"
+ },
+ "control/musica#14": {
+  "titulo": "Ella Baila So",
+  "icono": "eq-2"
+ },
+ "control/musica#15": {
+  "titulo": "1:47 ▮▮▮▮▮▮▯▯▯▯▯▯ 3:35"
+ }
+}

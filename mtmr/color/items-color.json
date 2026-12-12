@@ -1,0 +1,1380 @@
+[
+  {
+    "type": "escape",
+    "width": 48,
+    "align": "left",
+    "background": "#2B2D33"
+  },
+  {
+    "type": "appleScriptTitledButton",
+    "align": "left",
+    "width": 124,
+    "background": "#92432C",
+    "refreshInterval": 0.5,
+    "source": {
+      "inline": "-- Muñequito de Claude: resumen de todas las sesiones, animado por cuadros.\n-- MTMR compila este guion una vez y lo vuelve a ejecutar cada 0.5 s (AppleScriptTouchBarItem.swift:28,57,74),\n-- así que las propiedades guardan el cuadro y el último estado leído.\n-- MTMR vuelve a pintar el botón en cada ejecución si el guion devuelve una lista (cambia el ícono, con una imagen nueva) y\n-- casi no gasta nada si devuelve solo el texto y es igual al anterior (medido con AppKit). Por eso solo se devuelve el\n-- ícono cuando cambia: en reposo el botón cuesta casi cero y la animación cuesta solo mientras algo se mueve.\n-- claude-barra.py solo corre cuando `espera` llega a 0: cada 10 ejecuciones, o sea cada 5 s.\n-- Cadencia: 'trabajando' y 'listo' cambian de cuadro cada 1 s (el guion corre cada 0.5 s y avanza un cuadro cada 2 ejecuciones);\n-- 'te necesita' y 'error' cada 0.5 s, para que se noten.\nproperty orden : \"/usr/bin/python3 -I -S -X pycache_prefix=__CASA__/Library/Caches/com.apple.python __CASA__/touchbar/scripts/claude-barra.py resumen\"\nproperty cuadro : 0\nproperty espera : 0\nproperty texto : \"\"\nproperty estado : \"listo\"\nproperty puesto : \"\"\n\nset cuadro to cuadro + 1\nif cuadro > 8 then set cuadro to 1\nif espera <= 0 then\n\tset espera to 10\n\ttry\n\t\tset s to do shell script orden as «class utf8»\n\t\tset aviso to (character id 9888) & (character id 65039)\n\t\tif s is \"\" then\n\t\t\tset texto to \"Sin sesiones\"\n\t\t\tset estado to \"listo\"\n\t\telse\n\t\t\tset texto to s\n\t\t\tset estado to \"listo\"\n\t\t\tif s contains (character id 10043) then set estado to \"trabajando\"\n\t\t\tif (s contains aviso) or (s contains (character id 9888)) then set estado to \"error\"\n\t\t\tif s contains (character id 9995) then set estado to \"te-necesita\"\n\t\tend if\n\ton error\n\t\tset texto to \"error\"\n\t\tset estado to \"error\"\n\tend try\nend if\nset espera to espera - 1\nif estado is \"listo\" or estado is \"trabajando\" then\n\tset n to ((cuadro - 1) div 2) mod 4 + 1\nelse\n\tset n to ((cuadro - 1) mod 4) + 1\nend if\nset etiqueta to estado & \"-\" & n\nif etiqueta is puesto then return texto\nset puesto to etiqueta\nreturn {texto, etiqueta}\n"
+    },
+    "image": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAqklEQVR42u2XzQ2AIAxGGcGjO7iCe+gmruU6DsJZT15ISkmk/Mh7yXchsfYRC9E5AAAAAKjGMk93LAhYN+69j6ZZke4FpE+om8aLCWhDlith4wi8Ba5jM43ZECOQKQggUFogPMZaEUgW6VYgtWHtQir1/LgCzQ41AghkuhfCoTr3tWo+3wPdCUhCUmHthdqGaOvZ/siGE7CqgwACpQWk41Vbt64zngDAT3kAbUxOCejOFmcAAAAASUVORK5CYII="
+    },
+    "alternativeImages": {
+      "trabajando-1": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArklEQVR42u3ZwQmAMAyF4Y7g0R1cwT10E9dyHafRqwoltTbRNn/gXYSWfhAbwRAoilKpoe/2cwBYH3xbpkuqgVQLuLdMDPBbSLWA2IGl/AYCAAC3UCMAJrFWK3wdP4Dc61A7yRAAAIwB0uAqtd4PIPWTAIA2ILWlrAHFBxuAzPXFbqXqAUxmK8A6j5/GL0CCSM9jebtP9kBzB9DaBwAAa4D00+7pS1ZqH38Aimq0DuQ2xnn+kkikAAAAAElFTkSuQmCC"
+      },
+      "trabajando-2": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAsElEQVR42u3Z0Q1AMBDGcSN4tIMV7MEm1rKOaXhFNNerazn9f8m9aHLpLzhE0xBCTNJ37XYs7TqApxtf5/FU1w2H1gEA8A4I3aQS6PNTCAAAphAAALc3Z+mqFxA69aUrGQLAGKCGuAVI4y92TGo3ZnZJuQWkNgIAAEBeQPQYdQ/QjtHPvkq4B1whyzS8WvUCJIh0PFTaPmZfZNUBcvUBAKA0QPpJp33UW/WpD0DIT7MD4tTwubmeuKEAAAAASUVORK5CYII="
+      },
+      "trabajando-3": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAq0lEQVR42u3YzQ2AIAyGYUbw6A6u4B66iWu5jtPoVU0afqRg4f2SXkysfQ6A6hwhhDSZaRzOewEoPfixLY8yAzELkAY3AwEAgF2oEQAnsfYgtasfQOi2WLqCIQAAKAPeiyt1kNj7AZQGqG2jvwWkNtYGJJ+8ZgCpiwlALQAnbynAvs5Vqx+A7wNGaixdz9Un2xeYGYAE+vpgAACsAnw/qmJfd3P16Q9ASKO5AFymUgnzwzK1AAAAAElFTkSuQmCC"
+      },
+      "trabajando-4": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArElEQVR42u2XywmAQAxELcGjPdiCfWgntmU7VqMoeAzRdX/ZvIE5GDDkgUxi1yGEUFMah/64/LYOQOzB93W+/TxLdQBygZgZHAAASKHGUohNHHugUvYLIMVhbgeDmAWQ4g+A1AC1DCwBqCAAlP6k3ABoiyfX++0B1Bqj/gBqPSWCN7J5gG2Zivr3NWoWQAPR6pK/9on2R+YOIFUfAADIDSCdGFo9dR9/AAg1qhNQFVy5ij/lHQAAAABJRU5ErkJggg=="
+      },
+      "te-necesita-1": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3YwQ2AIAwFUEbw6A6uoHPoJq7lEg7hNHgy0cSmoFAo/U16MVp5xELEOQQCkSWGvvP3BEB64H6fHqkGAgDxCYpNgHnAdd+xzq+ZHaIe8HcZBQA9YB3AQewBqA1FKu0CuGYqlQAAUAuAa7bQgcQ+3z4gtDAAqQFfCwEAgFVAdRuZegC1jG7LWDSjDwfUAygQVZh7ITch3PVk/7jmALnqAACANIA7rI1d5lLVsQdAIBqNE1VCY4iowCNBAAAAAElFTkSuQmCC"
+      },
+      "te-necesita-2": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3Y0Q1AMBDGcSN4tIMVmINNrGUJQ5iGVxqXc9Kj1f+X3IvE8Wu0TVUVIcQlbVNvxwLw9otvS3+qp5BwINwHBEDQZ52Gy3KDAACQyDIKINVPKPtl1AyQNhKtJIC1ygVok+irAgAgFYA22e6+iPX+/wPuNgYQG/C0EQAApQKS28iyB0jL6Dx2n5b5aJo9QAJJjbUHagOiXY92xi0O4NUHAIC3AdqvQusyF6tPeQBCCHHJDrshTmgo7eawAAAAAElFTkSuQmCC"
+      },
+      "te-necesita-3": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAn0lEQVR42u3Y3Q2AIAxGUUbw0R1cwT10E9dyHafRBWgKhp9C75f0hcTKIQGiIRBCCCEGs63LGysArSb+XEe0zEMAAAAwOECD+ANIF0qr8gvQNlOvAgDACkDbbKkTyX1+fkBqYwClAX8bAQDgFWDuIhseIB2j97l3rewfW8MDJJDUWHuhtiDaeLFvU3eAWn0AAGgNkI5Xbbx2H38AQibNB+rNoYlyWfIQAAAAAElFTkSuQmCC"
+      },
+      "te-necesita-4": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3Y0Q1AMBDGcSN4tIMVmINNrGUJQ5iGVxqXc9Kj1f+X3IvE8Wu0TVUVIcQlbVNvxwLw9otvS3+qp5BwINwHBEDQZ52Gy3KDAACQyDIKINVPKPtl1AyQNhKtJIC1ygVok+irAgAgFYA22e6+iPX+/wPuNgYQG/C0EQAApQKS28iyB0jL6Dx2n5b5aJo9QAJJjbUHagOiXY92xi0O4NUHAIC3AdqvQusyF6tPeQBCCHHJDrshTmgo7eawAAAAAElFTkSuQmCC"
+      },
+      "listo-1": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAqklEQVR42u2XzQ2AIAxGGcGjO7iCe+gmruU6DsJZT15ISkmk/Mh7yXchsfYRC9E5AAAAAKjGMk93LAhYN+69j6ZZke4FpE+om8aLCWhDlith4wi8Ba5jM43ZECOQKQggUFogPMZaEUgW6VYgtWHtQir1/LgCzQ41AghkuhfCoTr3tWo+3wPdCUhCUmHthdqGaOvZ/siGE7CqgwACpQWk41Vbt64zngDAT3kAbUxOCejOFmcAAAAASUVORK5CYII="
+      },
+      "listo-2": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArElEQVR42u3Xyw2AIBBFUUtwaQ+2YB/aiW3ZjoWw1pUbEr7yG7gvmQ2JZE4ijE4TIYQQUiHrMj+2ApC7caWUtZqFiAeYXiExjXcH0BsHEHrdxVaxQywW8G1wn3vVioYAAABAKEC/7loBeEPEAnwbdg2oUs+PC2j2UAMAkGguMAdqA3TIdWxV6/e3kFiAC+JaN1XoPsn+iYcD5NoHAIDSANOAc63n3mc8ACGd5gXHPSyIJUCuIgAAAABJRU5ErkJggg=="
+      },
+      "listo-3": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAy0lEQVR42u3XzRFAQAwFYCU46kEL+qATbWlHIXvm5GImk2B/8uRlJhczVr612aXrGEFjHPrDkgSUKjylZEp3EHiAtoTcFw4DsDan25mHBVibVCq8+TYKD5CWkFS42230NwBtibj9lIAFPG1i2I+1aoC3rz5XxgVcA+zr3DRfQwgggABQwH0b8wIwQ2AB1oK1g6fW/XEBbpuaAAIynQv3ptqWqWl+PgfgABJIGlh7oDYh2vVsf2ThAKXGIYCA2gBpe9Wulx4nHoDB+GmckYrVcJKdQg4AAAAASUVORK5CYII="
+      },
+      "listo-4": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAtklEQVR42u3Xuw2AMAwE0IxAyQ6swB6wCWuxDoOkhoomkmUD+R0+S24ixfhJAYcQGE5jGofTkgSUajzGaMruIPAA7Qh13/hvANKRgmkcHiA1DjcH4ACcA7xKoAGsDyqVfgF3gWNbmuZrCAEEEAAKSD9jvQDMEFiAtWFt8NTa7xfQ7UtNAAGZ5gLnQGtACtnXuWl+vgvBAjSIti7l0zrZ/ondAUrVIYCA2gBpwGnrpev4AzAYP40L6nKvcPFR2hUAAAAASUVORK5CYII="
+      },
+      "error-1": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAxUlEQVR42u2YMRJAMBBFHUHpDho99+AOOo3WkRRq93AaCmOGMSuyImT3/5nfkGzyzM7aJIogCIIgCBKkNInnvQHge+Nznh0cDEiwAKeNj8PqUEDkARAGgG35s3XddJd+Gl8uwDZgastfmwRRA2AaR73nzgPA3QW5H4C7rjwAqow+TSlXKcP+DwQHcDelfKUQu/UQC+C7jALgt62DGoC+Kj61XgATiOk5Zds4zo6Y6gDeigMAAPgGMF2X27a7ruLoA4Ag4VoAnLEoTUOJnewAAAAASUVORK5CYII="
+      },
+      "error-2": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAvklEQVR42u2YwQ2AIAxFHcGjBzZwBffQHbx5MfHkSK7jNHoy0UMFCiK0/yf/olB4pqmFqoIgCIIgSLDapj7uBkDqjS/GPFwMSLEA1MaLAQEAAIjy5+txWl8dGl8uwDVgn/usTYKoAbCNo95z5wHAdUHuB+CuKw+AKqOhKRUrZdj/geIAXFMqVQqxWw+xAKnLKACybR3UAGxD96v1AthAbM8p+8aJdsRUB/BVHAAAIDWA7brct92NFUcfAAQJ0wno+gdx6/DkDQAAAABJRU5ErkJggg=="
+      },
+      "error-3": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAxUlEQVR42u2YMRJAMBBFHUHpDho99+AOOo3WkRRq93AaCmOGMSuyImT3/5nfkGzyzM7aJIogCIIgCBKkNInnvQHge+Nznh0cDEiwAKeNj8PqUEDkARAGgG35s3XddJd+Gl8uwDZgastfmwRRA2AaR73nzgPA3QW5H4C7rjwAqow+TSlXKcP+DwQHcDelfKUQu/UQC+C7jALgt62DGoC+Kj61XgATiOk5Zds4zo6Y6gDeigMAAPgGMF2X27a7ruLoA4Ag4VoAnLEoTUOJnewAAAAASUVORK5CYII="
+      },
+      "error-4": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAvklEQVR42u2YwQ2AIAxFHcGjBzZwBffQHbx5MfHkSK7jNHoy0UMFCiK0/yf/olB4pqmFqoIgCIIgSLDapj7uBkDqjS/GPFwMSLEA1MaLAQEAAIjy5+txWl8dGl8uwDVgn/usTYKoAbCNo95z5wHAdUHuB+CuKw+AKqOhKRUrZdj/geIAXFMqVQqxWw+xAKnLKACybR3UAGxD96v1AthAbM8p+8aJdsRUB/BVHAAAIDWA7brct92NFUcfAAQJ0wno+gdx6/DkDQAAAABJRU5ErkJggg=="
+      }
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "shellScript",
+        "executablePath": "/bin/sh",
+        "shellArguments": [
+          "__CASA__/touchbar/mtmr/color/acciones.sh",
+          "ir"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "title": "🟧 Claudes ▸",
+    "align": "left",
+    "items": [
+      {
+        "type": "escape",
+        "width": 48,
+        "align": "left",
+        "background": "#2B2D33"
+      },
+      {
+        "type": "close",
+        "align": "left",
+        "background": "#2B2D33"
+      },
+      {
+        "type": "appleScriptTitledButton",
+        "align": "left",
+        "background": "#92432C",
+        "refreshInterval": 0.5,
+        "source": {
+          "inline": "-- Muñequito de una sesión de Claude (lugar 1 del panel Claudes), animado por cuadros.\n-- Mismo mecanismo que el resumen: se compila una vez y corre cada 0.5 s; claude-barra.py solo corre cada 6 ejecuciones (3 s).\n-- MTMR vuelve a pintar el botón en cada ejecución si el guion devuelve una lista (cambia el ícono, con una imagen nueva) y\n-- casi no gasta nada si devuelve solo el texto y es igual al anterior (medido con AppKit). Por eso solo se devuelve el\n-- ícono cuando cambia: en reposo el botón cuesta casi cero y la animación cuesta solo mientras algo se mueve.\n-- Si el lugar está vacío devuelve texto vacío y MTMR esconde el botón (AppleScriptTouchBarItem.swift:52).\n-- Cadencia: 'trabajando' y 'listo' cambian de cuadro cada 1 s (el guion corre cada 0.5 s y avanza un cuadro cada 2 ejecuciones);\n-- 'te necesita' y 'error' cada 0.5 s, para que se noten.\nproperty orden : \"/usr/bin/python3 -I -S -X pycache_prefix=__CASA__/Library/Caches/com.apple.python __CASA__/touchbar/scripts/claude-barra.py slot 1\"\nproperty cuadro : 0\nproperty espera : 0\nproperty texto : \"\"\nproperty estado : \"listo\"\nproperty puesto : \"\"\n\nset cuadro to cuadro + 1\nif cuadro > 8 then set cuadro to 1\nif espera <= 0 then\n\tset espera to 6\n\ttry\n\t\tset s to do shell script orden as «class utf8»\n\t\tset aviso to (character id 9888) & (character id 65039)\n\t\tif s is \"\" then\n\t\t\tset texto to \"\"\n\t\telse\n\t\t\tset texto to s\n\t\t\tset estado to \"listo\"\n\t\t\tif s starts with (character id 10043) then set estado to \"trabajando\"\n\t\t\tif (s starts with aviso) or (s starts with (character id 9888)) then set estado to \"error\"\n\t\t\tif s starts with (character id 9995) then set estado to \"te-necesita\"\n\t\tend if\n\ton error\n\t\tset texto to \"error\"\n\t\tset estado to \"error\"\n\tend try\nend if\nset espera to espera - 1\nif texto is \"\" then return \"\"\nif estado is \"listo\" or estado is \"trabajando\" then\n\tset n to ((cuadro - 1) div 2) mod 4 + 1\nelse\n\tset n to ((cuadro - 1) mod 4) + 1\nend if\nset etiqueta to estado & \"-\" & n\nif etiqueta is puesto then return texto\nset puesto to etiqueta\nreturn {texto, etiqueta}\n"
+        },
+        "image": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAqklEQVR42u2XzQ2AIAxGGcGjO7iCe+gmruU6DsJZT15ISkmk/Mh7yXchsfYRC9E5AAAAAKjGMk93LAhYN+69j6ZZke4FpE+om8aLCWhDlith4wi8Ba5jM43ZECOQKQggUFogPMZaEUgW6VYgtWHtQir1/LgCzQ41AghkuhfCoTr3tWo+3wPdCUhCUmHthdqGaOvZ/siGE7CqgwACpQWk41Vbt64zngDAT3kAbUxOCejOFmcAAAAASUVORK5CYII="
+        },
+        "alternativeImages": {
+          "trabajando-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArklEQVR42u3ZwQmAMAyF4Y7g0R1cwT10E9dyHafRqwoltTbRNn/gXYSWfhAbwRAoilKpoe/2cwBYH3xbpkuqgVQLuLdMDPBbSLWA2IGl/AYCAAC3UCMAJrFWK3wdP4Dc61A7yRAAAIwB0uAqtd4PIPWTAIA2ILWlrAHFBxuAzPXFbqXqAUxmK8A6j5/GL0CCSM9jebtP9kBzB9DaBwAAa4D00+7pS1ZqH38Aimq0DuQ2xnn+kkikAAAAAElFTkSuQmCC"
+          },
+          "trabajando-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAsElEQVR42u3Z0Q1AMBDGcSN4tIMV7MEm1rKOaXhFNNerazn9f8m9aHLpLzhE0xBCTNJ37XYs7TqApxtf5/FU1w2H1gEA8A4I3aQS6PNTCAAAphAAALc3Z+mqFxA69aUrGQLAGKCGuAVI4y92TGo3ZnZJuQWkNgIAAEBeQPQYdQ/QjtHPvkq4B1whyzS8WvUCJIh0PFTaPmZfZNUBcvUBAKA0QPpJp33UW/WpD0DIT7MD4tTwubmeuKEAAAAASUVORK5CYII="
+          },
+          "trabajando-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAq0lEQVR42u3YzQ2AIAyGYUbw6A6u4B66iWu5jtPoVU0afqRg4f2SXkysfQ6A6hwhhDSZaRzOewEoPfixLY8yAzELkAY3AwEAgF2oEQAnsfYgtasfQOi2WLqCIQAAKAPeiyt1kNj7AZQGqG2jvwWkNtYGJJ+8ZgCpiwlALQAnbynAvs5Vqx+A7wNGaixdz9Un2xeYGYAE+vpgAACsAnw/qmJfd3P16Q9ASKO5AFymUgnzwzK1AAAAAElFTkSuQmCC"
+          },
+          "trabajando-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArElEQVR42u2XywmAQAxELcGjPdiCfWgntmU7VqMoeAzRdX/ZvIE5GDDkgUxi1yGEUFMah/64/LYOQOzB93W+/TxLdQBygZgZHAAASKHGUohNHHugUvYLIMVhbgeDmAWQ4g+A1AC1DCwBqCAAlP6k3ABoiyfX++0B1Bqj/gBqPSWCN7J5gG2Zivr3NWoWQAPR6pK/9on2R+YOIFUfAADIDSCdGFo9dR9/AAg1qhNQFVy5ij/lHQAAAABJRU5ErkJggg=="
+          },
+          "te-necesita-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3YwQ2AIAwFUEbw6A6uoHPoJq7lEg7hNHgy0cSmoFAo/U16MVp5xELEOQQCkSWGvvP3BEB64H6fHqkGAgDxCYpNgHnAdd+xzq+ZHaIe8HcZBQA9YB3AQewBqA1FKu0CuGYqlQAAUAuAa7bQgcQ+3z4gtDAAqQFfCwEAgFVAdRuZegC1jG7LWDSjDwfUAygQVZh7ITch3PVk/7jmALnqAACANIA7rI1d5lLVsQdAIBqNE1VCY4iowCNBAAAAAElFTkSuQmCC"
+          },
+          "te-necesita-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3Y0Q1AMBDGcSN4tIMVmINNrGUJQ5iGVxqXc9Kj1f+X3IvE8Wu0TVUVIcQlbVNvxwLw9otvS3+qp5BwINwHBEDQZ52Gy3KDAACQyDIKINVPKPtl1AyQNhKtJIC1ygVok+irAgAgFYA22e6+iPX+/wPuNgYQG/C0EQAApQKS28iyB0jL6Dx2n5b5aJo9QAJJjbUHagOiXY92xi0O4NUHAIC3AdqvQusyF6tPeQBCCHHJDrshTmgo7eawAAAAAElFTkSuQmCC"
+          },
+          "te-necesita-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAn0lEQVR42u3Y3Q2AIAxGUUbw0R1cwT10E9dyHafRBWgKhp9C75f0hcTKIQGiIRBCCCEGs63LGysArSb+XEe0zEMAAAAwOECD+ANIF0qr8gvQNlOvAgDACkDbbKkTyX1+fkBqYwClAX8bAQDgFWDuIhseIB2j97l3rewfW8MDJJDUWHuhtiDaeLFvU3eAWn0AAGgNkI5Xbbx2H38AQibNB+rNoYlyWfIQAAAAAElFTkSuQmCC"
+          },
+          "te-necesita-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3Y0Q1AMBDGcSN4tIMVmINNrGUJQ5iGVxqXc9Kj1f+X3IvE8Wu0TVUVIcQlbVNvxwLw9otvS3+qp5BwINwHBEDQZ52Gy3KDAACQyDIKINVPKPtl1AyQNhKtJIC1ygVok+irAgAgFYA22e6+iPX+/wPuNgYQG/C0EQAApQKS28iyB0jL6Dx2n5b5aJo9QAJJjbUHagOiXY92xi0O4NUHAIC3AdqvQusyF6tPeQBCCHHJDrshTmgo7eawAAAAAElFTkSuQmCC"
+          },
+          "listo-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAqklEQVR42u2XzQ2AIAxGGcGjO7iCe+gmruU6DsJZT15ISkmk/Mh7yXchsfYRC9E5AAAAAKjGMk93LAhYN+69j6ZZke4FpE+om8aLCWhDlith4wi8Ba5jM43ZECOQKQggUFogPMZaEUgW6VYgtWHtQir1/LgCzQ41AghkuhfCoTr3tWo+3wPdCUhCUmHthdqGaOvZ/siGE7CqgwACpQWk41Vbt64zngDAT3kAbUxOCejOFmcAAAAASUVORK5CYII="
+          },
+          "listo-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArElEQVR42u3Xyw2AIBBFUUtwaQ+2YB/aiW3ZjoWw1pUbEr7yG7gvmQ2JZE4ijE4TIYQQUiHrMj+2ApC7caWUtZqFiAeYXiExjXcH0BsHEHrdxVaxQywW8G1wn3vVioYAAABAKEC/7loBeEPEAnwbdg2oUs+PC2j2UAMAkGguMAdqA3TIdWxV6/e3kFiAC+JaN1XoPsn+iYcD5NoHAIDSANOAc63n3mc8ACGd5gXHPSyIJUCuIgAAAABJRU5ErkJggg=="
+          },
+          "listo-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAy0lEQVR42u3XzRFAQAwFYCU46kEL+qATbWlHIXvm5GImk2B/8uRlJhczVr612aXrGEFjHPrDkgSUKjylZEp3EHiAtoTcFw4DsDan25mHBVibVCq8+TYKD5CWkFS42230NwBtibj9lIAFPG1i2I+1aoC3rz5XxgVcA+zr3DRfQwgggABQwH0b8wIwQ2AB1oK1g6fW/XEBbpuaAAIynQv3ptqWqWl+PgfgABJIGlh7oDYh2vVsf2ThAKXGIYCA2gBpe9Wulx4nHoDB+GmckYrVcJKdQg4AAAAASUVORK5CYII="
+          },
+          "listo-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAtklEQVR42u3Xuw2AMAwE0IxAyQ6swB6wCWuxDoOkhoomkmUD+R0+S24ixfhJAYcQGE5jGofTkgSUajzGaMruIPAA7Qh13/hvANKRgmkcHiA1DjcH4ACcA7xKoAGsDyqVfgF3gWNbmuZrCAEEEAAKSD9jvQDMEFiAtWFt8NTa7xfQ7UtNAAGZ5gLnQGtACtnXuWl+vgvBAjSIti7l0zrZ/ondAUrVIYCA2gBpwGnrpev4AzAYP40L6nKvcPFR2hUAAAAASUVORK5CYII="
+          },
+          "error-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAxUlEQVR42u2YMRJAMBBFHUHpDho99+AOOo3WkRRq93AaCmOGMSuyImT3/5nfkGzyzM7aJIogCIIgCBKkNInnvQHge+Nznh0cDEiwAKeNj8PqUEDkARAGgG35s3XddJd+Gl8uwDZgastfmwRRA2AaR73nzgPA3QW5H4C7rjwAqow+TSlXKcP+DwQHcDelfKUQu/UQC+C7jALgt62DGoC+Kj61XgATiOk5Zds4zo6Y6gDeigMAAPgGMF2X27a7ruLoA4Ag4VoAnLEoTUOJnewAAAAASUVORK5CYII="
+          },
+          "error-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAvklEQVR42u2YwQ2AIAxFHcGjBzZwBffQHbx5MfHkSK7jNHoy0UMFCiK0/yf/olB4pqmFqoIgCIIgSLDapj7uBkDqjS/GPFwMSLEA1MaLAQEAAIjy5+txWl8dGl8uwDVgn/usTYKoAbCNo95z5wHAdUHuB+CuKw+AKqOhKRUrZdj/geIAXFMqVQqxWw+xAKnLKACybR3UAGxD96v1AthAbM8p+8aJdsRUB/BVHAAAIDWA7brct92NFUcfAAQJ0wno+gdx6/DkDQAAAABJRU5ErkJggg=="
+          },
+          "error-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAxUlEQVR42u2YMRJAMBBFHUHpDho99+AOOo3WkRRq93AaCmOGMSuyImT3/5nfkGzyzM7aJIogCIIgCBKkNInnvQHge+Nznh0cDEiwAKeNj8PqUEDkARAGgG35s3XddJd+Gl8uwDZgastfmwRRA2AaR73nzgPA3QW5H4C7rjwAqow+TSlXKcP+DwQHcDelfKUQu/UQC+C7jALgt62DGoC+Kj61XgATiOk5Zds4zo6Y6gDeigMAAPgGMF2X27a7ruLoA4Ag4VoAnLEoTUOJnewAAAAASUVORK5CYII="
+          },
+          "error-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAvklEQVR42u2YwQ2AIAxFHcGjBzZwBffQHbx5MfHkSK7jNHoy0UMFCiK0/yf/olB4pqmFqoIgCIIgSLDapj7uBkDqjS/GPFwMSLEA1MaLAQEAAIjy5+txWl8dGl8uwDVgn/usTYKoAbCNo95z5wHAdUHuB+CuKw+AKqOhKRUrZdj/geIAXFMqVQqxWw+xAKnLKACybR3UAGxD96v1AthAbM8p+8aJdsRUB/BVHAAAIDWA7brct92NFUcfAAQJ0wno+gdx6/DkDQAAAABJRU5ErkJggg=="
+          }
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "ir-lugar",
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "appleScriptTitledButton",
+        "align": "left",
+        "background": "#92432C",
+        "refreshInterval": 0.5,
+        "source": {
+          "inline": "-- Muñequito de una sesión de Claude (lugar 2 del panel Claudes), animado por cuadros.\n-- Mismo mecanismo que el resumen: se compila una vez y corre cada 0.5 s; claude-barra.py solo corre cada 6 ejecuciones (3 s).\n-- MTMR vuelve a pintar el botón en cada ejecución si el guion devuelve una lista (cambia el ícono, con una imagen nueva) y\n-- casi no gasta nada si devuelve solo el texto y es igual al anterior (medido con AppKit). Por eso solo se devuelve el\n-- ícono cuando cambia: en reposo el botón cuesta casi cero y la animación cuesta solo mientras algo se mueve.\n-- Si el lugar está vacío devuelve texto vacío y MTMR esconde el botón (AppleScriptTouchBarItem.swift:52).\n-- Cadencia: 'trabajando' y 'listo' cambian de cuadro cada 1 s (el guion corre cada 0.5 s y avanza un cuadro cada 2 ejecuciones);\n-- 'te necesita' y 'error' cada 0.5 s, para que se noten.\nproperty orden : \"/usr/bin/python3 -I -S -X pycache_prefix=__CASA__/Library/Caches/com.apple.python __CASA__/touchbar/scripts/claude-barra.py slot 2\"\nproperty cuadro : 0\nproperty espera : 0\nproperty texto : \"\"\nproperty estado : \"listo\"\nproperty puesto : \"\"\n\nset cuadro to cuadro + 1\nif cuadro > 8 then set cuadro to 1\nif espera <= 0 then\n\tset espera to 6\n\ttry\n\t\tset s to do shell script orden as «class utf8»\n\t\tset aviso to (character id 9888) & (character id 65039)\n\t\tif s is \"\" then\n\t\t\tset texto to \"\"\n\t\telse\n\t\t\tset texto to s\n\t\t\tset estado to \"listo\"\n\t\t\tif s starts with (character id 10043) then set estado to \"trabajando\"\n\t\t\tif (s starts with aviso) or (s starts with (character id 9888)) then set estado to \"error\"\n\t\t\tif s starts with (character id 9995) then set estado to \"te-necesita\"\n\t\tend if\n\ton error\n\t\tset texto to \"error\"\n\t\tset estado to \"error\"\n\tend try\nend if\nset espera to espera - 1\nif texto is \"\" then return \"\"\nif estado is \"listo\" or estado is \"trabajando\" then\n\tset n to ((cuadro - 1) div 2) mod 4 + 1\nelse\n\tset n to ((cuadro - 1) mod 4) + 1\nend if\nset etiqueta to estado & \"-\" & n\nif etiqueta is puesto then return texto\nset puesto to etiqueta\nreturn {texto, etiqueta}\n"
+        },
+        "image": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAqklEQVR42u2XzQ2AIAxGGcGjO7iCe+gmruU6DsJZT15ISkmk/Mh7yXchsfYRC9E5AAAAAKjGMk93LAhYN+69j6ZZke4FpE+om8aLCWhDlith4wi8Ba5jM43ZECOQKQggUFogPMZaEUgW6VYgtWHtQir1/LgCzQ41AghkuhfCoTr3tWo+3wPdCUhCUmHthdqGaOvZ/siGE7CqgwACpQWk41Vbt64zngDAT3kAbUxOCejOFmcAAAAASUVORK5CYII="
+        },
+        "alternativeImages": {
+          "trabajando-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArklEQVR42u3ZwQmAMAyF4Y7g0R1cwT10E9dyHafRqwoltTbRNn/gXYSWfhAbwRAoilKpoe/2cwBYH3xbpkuqgVQLuLdMDPBbSLWA2IGl/AYCAAC3UCMAJrFWK3wdP4Dc61A7yRAAAIwB0uAqtd4PIPWTAIA2ILWlrAHFBxuAzPXFbqXqAUxmK8A6j5/GL0CCSM9jebtP9kBzB9DaBwAAa4D00+7pS1ZqH38Aimq0DuQ2xnn+kkikAAAAAElFTkSuQmCC"
+          },
+          "trabajando-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAsElEQVR42u3Z0Q1AMBDGcSN4tIMV7MEm1rKOaXhFNNerazn9f8m9aHLpLzhE0xBCTNJ37XYs7TqApxtf5/FU1w2H1gEA8A4I3aQS6PNTCAAAphAAALc3Z+mqFxA69aUrGQLAGKCGuAVI4y92TGo3ZnZJuQWkNgIAAEBeQPQYdQ/QjtHPvkq4B1whyzS8WvUCJIh0PFTaPmZfZNUBcvUBAKA0QPpJp33UW/WpD0DIT7MD4tTwubmeuKEAAAAASUVORK5CYII="
+          },
+          "trabajando-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAq0lEQVR42u3YzQ2AIAyGYUbw6A6u4B66iWu5jtPoVU0afqRg4f2SXkysfQ6A6hwhhDSZaRzOewEoPfixLY8yAzELkAY3AwEAgF2oEQAnsfYgtasfQOi2WLqCIQAAKAPeiyt1kNj7AZQGqG2jvwWkNtYGJJ+8ZgCpiwlALQAnbynAvs5Vqx+A7wNGaixdz9Un2xeYGYAE+vpgAACsAnw/qmJfd3P16Q9ASKO5AFymUgnzwzK1AAAAAElFTkSuQmCC"
+          },
+          "trabajando-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArElEQVR42u2XywmAQAxELcGjPdiCfWgntmU7VqMoeAzRdX/ZvIE5GDDkgUxi1yGEUFMah/64/LYOQOzB93W+/TxLdQBygZgZHAAASKHGUohNHHugUvYLIMVhbgeDmAWQ4g+A1AC1DCwBqCAAlP6k3ABoiyfX++0B1Bqj/gBqPSWCN7J5gG2Zivr3NWoWQAPR6pK/9on2R+YOIFUfAADIDSCdGFo9dR9/AAg1qhNQFVy5ij/lHQAAAABJRU5ErkJggg=="
+          },
+          "te-necesita-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3YwQ2AIAwFUEbw6A6uoHPoJq7lEg7hNHgy0cSmoFAo/U16MVp5xELEOQQCkSWGvvP3BEB64H6fHqkGAgDxCYpNgHnAdd+xzq+ZHaIe8HcZBQA9YB3AQewBqA1FKu0CuGYqlQAAUAuAa7bQgcQ+3z4gtDAAqQFfCwEAgFVAdRuZegC1jG7LWDSjDwfUAygQVZh7ITch3PVk/7jmALnqAACANIA7rI1d5lLVsQdAIBqNE1VCY4iowCNBAAAAAElFTkSuQmCC"
+          },
+          "te-necesita-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3Y0Q1AMBDGcSN4tIMVmINNrGUJQ5iGVxqXc9Kj1f+X3IvE8Wu0TVUVIcQlbVNvxwLw9otvS3+qp5BwINwHBEDQZ52Gy3KDAACQyDIKINVPKPtl1AyQNhKtJIC1ygVok+irAgAgFYA22e6+iPX+/wPuNgYQG/C0EQAApQKS28iyB0jL6Dx2n5b5aJo9QAJJjbUHagOiXY92xi0O4NUHAIC3AdqvQusyF6tPeQBCCHHJDrshTmgo7eawAAAAAElFTkSuQmCC"
+          },
+          "te-necesita-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAn0lEQVR42u3Y3Q2AIAxGUUbw0R1cwT10E9dyHafRBWgKhp9C75f0hcTKIQGiIRBCCCEGs63LGysArSb+XEe0zEMAAAAwOECD+ANIF0qr8gvQNlOvAgDACkDbbKkTyX1+fkBqYwClAX8bAQDgFWDuIhseIB2j97l3rewfW8MDJJDUWHuhtiDaeLFvU3eAWn0AAGgNkI5Xbbx2H38AQibNB+rNoYlyWfIQAAAAAElFTkSuQmCC"
+          },
+          "te-necesita-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3Y0Q1AMBDGcSN4tIMVmINNrGUJQ5iGVxqXc9Kj1f+X3IvE8Wu0TVUVIcQlbVNvxwLw9otvS3+qp5BwINwHBEDQZ52Gy3KDAACQyDIKINVPKPtl1AyQNhKtJIC1ygVok+irAgAgFYA22e6+iPX+/wPuNgYQG/C0EQAApQKS28iyB0jL6Dx2n5b5aJo9QAJJjbUHagOiXY92xi0O4NUHAIC3AdqvQusyF6tPeQBCCHHJDrshTmgo7eawAAAAAElFTkSuQmCC"
+          },
+          "listo-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAqklEQVR42u2XzQ2AIAxGGcGjO7iCe+gmruU6DsJZT15ISkmk/Mh7yXchsfYRC9E5AAAAAKjGMk93LAhYN+69j6ZZke4FpE+om8aLCWhDlith4wi8Ba5jM43ZECOQKQggUFogPMZaEUgW6VYgtWHtQir1/LgCzQ41AghkuhfCoTr3tWo+3wPdCUhCUmHthdqGaOvZ/siGE7CqgwACpQWk41Vbt64zngDAT3kAbUxOCejOFmcAAAAASUVORK5CYII="
+          },
+          "listo-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArElEQVR42u3Xyw2AIBBFUUtwaQ+2YB/aiW3ZjoWw1pUbEr7yG7gvmQ2JZE4ijE4TIYQQUiHrMj+2ApC7caWUtZqFiAeYXiExjXcH0BsHEHrdxVaxQywW8G1wn3vVioYAAABAKEC/7loBeEPEAnwbdg2oUs+PC2j2UAMAkGguMAdqA3TIdWxV6/e3kFiAC+JaN1XoPsn+iYcD5NoHAIDSANOAc63n3mc8ACGd5gXHPSyIJUCuIgAAAABJRU5ErkJggg=="
+          },
+          "listo-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAy0lEQVR42u3XzRFAQAwFYCU46kEL+qATbWlHIXvm5GImk2B/8uRlJhczVr612aXrGEFjHPrDkgSUKjylZEp3EHiAtoTcFw4DsDan25mHBVibVCq8+TYKD5CWkFS42230NwBtibj9lIAFPG1i2I+1aoC3rz5XxgVcA+zr3DRfQwgggABQwH0b8wIwQ2AB1oK1g6fW/XEBbpuaAAIynQv3ptqWqWl+PgfgABJIGlh7oDYh2vVsf2ThAKXGIYCA2gBpe9Wulx4nHoDB+GmckYrVcJKdQg4AAAAASUVORK5CYII="
+          },
+          "listo-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAtklEQVR42u3Xuw2AMAwE0IxAyQ6swB6wCWuxDoOkhoomkmUD+R0+S24ixfhJAYcQGE5jGofTkgSUajzGaMruIPAA7Qh13/hvANKRgmkcHiA1DjcH4ACcA7xKoAGsDyqVfgF3gWNbmuZrCAEEEAAKSD9jvQDMEFiAtWFt8NTa7xfQ7UtNAAGZ5gLnQGtACtnXuWl+vgvBAjSIti7l0zrZ/ondAUrVIYCA2gBpwGnrpev4AzAYP40L6nKvcPFR2hUAAAAASUVORK5CYII="
+          },
+          "error-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAxUlEQVR42u2YMRJAMBBFHUHpDho99+AOOo3WkRRq93AaCmOGMSuyImT3/5nfkGzyzM7aJIogCIIgCBKkNInnvQHge+Nznh0cDEiwAKeNj8PqUEDkARAGgG35s3XddJd+Gl8uwDZgastfmwRRA2AaR73nzgPA3QW5H4C7rjwAqow+TSlXKcP+DwQHcDelfKUQu/UQC+C7jALgt62DGoC+Kj61XgATiOk5Zds4zo6Y6gDeigMAAPgGMF2X27a7ruLoA4Ag4VoAnLEoTUOJnewAAAAASUVORK5CYII="
+          },
+          "error-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAvklEQVR42u2YwQ2AIAxFHcGjBzZwBffQHbx5MfHkSK7jNHoy0UMFCiK0/yf/olB4pqmFqoIgCIIgSLDapj7uBkDqjS/GPFwMSLEA1MaLAQEAAIjy5+txWl8dGl8uwDVgn/usTYKoAbCNo95z5wHAdUHuB+CuKw+AKqOhKRUrZdj/geIAXFMqVQqxWw+xAKnLKACybR3UAGxD96v1AthAbM8p+8aJdsRUB/BVHAAAIDWA7brct92NFUcfAAQJ0wno+gdx6/DkDQAAAABJRU5ErkJggg=="
+          },
+          "error-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAxUlEQVR42u2YMRJAMBBFHUHpDho99+AOOo3WkRRq93AaCmOGMSuyImT3/5nfkGzyzM7aJIogCIIgCBKkNInnvQHge+Nznh0cDEiwAKeNj8PqUEDkARAGgG35s3XddJd+Gl8uwDZgastfmwRRA2AaR73nzgPA3QW5H4C7rjwAqow+TSlXKcP+DwQHcDelfKUQu/UQC+C7jALgt62DGoC+Kj61XgATiOk5Zds4zo6Y6gDeigMAAPgGMF2X27a7ruLoA4Ag4VoAnLEoTUOJnewAAAAASUVORK5CYII="
+          },
+          "error-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAvklEQVR42u2YwQ2AIAxFHcGjBzZwBffQHbx5MfHkSK7jNHoy0UMFCiK0/yf/olB4pqmFqoIgCIIgSLDapj7uBkDqjS/GPFwMSLEA1MaLAQEAAIjy5+txWl8dGl8uwDVgn/usTYKoAbCNo95z5wHAdUHuB+CuKw+AKqOhKRUrZdj/geIAXFMqVQqxWw+xAKnLKACybR3UAGxD96v1AthAbM8p+8aJdsRUB/BVHAAAIDWA7brct92NFUcfAAQJ0wno+gdx6/DkDQAAAABJRU5ErkJggg=="
+          }
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "ir-lugar",
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "appleScriptTitledButton",
+        "align": "left",
+        "background": "#92432C",
+        "refreshInterval": 0.5,
+        "source": {
+          "inline": "-- Muñequito de una sesión de Claude (lugar 3 del panel Claudes), animado por cuadros.\n-- Mismo mecanismo que el resumen: se compila una vez y corre cada 0.5 s; claude-barra.py solo corre cada 6 ejecuciones (3 s).\n-- MTMR vuelve a pintar el botón en cada ejecución si el guion devuelve una lista (cambia el ícono, con una imagen nueva) y\n-- casi no gasta nada si devuelve solo el texto y es igual al anterior (medido con AppKit). Por eso solo se devuelve el\n-- ícono cuando cambia: en reposo el botón cuesta casi cero y la animación cuesta solo mientras algo se mueve.\n-- Si el lugar está vacío devuelve texto vacío y MTMR esconde el botón (AppleScriptTouchBarItem.swift:52).\n-- Cadencia: 'trabajando' y 'listo' cambian de cuadro cada 1 s (el guion corre cada 0.5 s y avanza un cuadro cada 2 ejecuciones);\n-- 'te necesita' y 'error' cada 0.5 s, para que se noten.\nproperty orden : \"/usr/bin/python3 -I -S -X pycache_prefix=__CASA__/Library/Caches/com.apple.python __CASA__/touchbar/scripts/claude-barra.py slot 3\"\nproperty cuadro : 0\nproperty espera : 0\nproperty texto : \"\"\nproperty estado : \"listo\"\nproperty puesto : \"\"\n\nset cuadro to cuadro + 1\nif cuadro > 8 then set cuadro to 1\nif espera <= 0 then\n\tset espera to 6\n\ttry\n\t\tset s to do shell script orden as «class utf8»\n\t\tset aviso to (character id 9888) & (character id 65039)\n\t\tif s is \"\" then\n\t\t\tset texto to \"\"\n\t\telse\n\t\t\tset texto to s\n\t\t\tset estado to \"listo\"\n\t\t\tif s starts with (character id 10043) then set estado to \"trabajando\"\n\t\t\tif (s starts with aviso) or (s starts with (character id 9888)) then set estado to \"error\"\n\t\t\tif s starts with (character id 9995) then set estado to \"te-necesita\"\n\t\tend if\n\ton error\n\t\tset texto to \"error\"\n\t\tset estado to \"error\"\n\tend try\nend if\nset espera to espera - 1\nif texto is \"\" then return \"\"\nif estado is \"listo\" or estado is \"trabajando\" then\n\tset n to ((cuadro - 1) div 2) mod 4 + 1\nelse\n\tset n to ((cuadro - 1) mod 4) + 1\nend if\nset etiqueta to estado & \"-\" & n\nif etiqueta is puesto then return texto\nset puesto to etiqueta\nreturn {texto, etiqueta}\n"
+        },
+        "image": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAqklEQVR42u2XzQ2AIAxGGcGjO7iCe+gmruU6DsJZT15ISkmk/Mh7yXchsfYRC9E5AAAAAKjGMk93LAhYN+69j6ZZke4FpE+om8aLCWhDlith4wi8Ba5jM43ZECOQKQggUFogPMZaEUgW6VYgtWHtQir1/LgCzQ41AghkuhfCoTr3tWo+3wPdCUhCUmHthdqGaOvZ/siGE7CqgwACpQWk41Vbt64zngDAT3kAbUxOCejOFmcAAAAASUVORK5CYII="
+        },
+        "alternativeImages": {
+          "trabajando-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArklEQVR42u3ZwQmAMAyF4Y7g0R1cwT10E9dyHafRqwoltTbRNn/gXYSWfhAbwRAoilKpoe/2cwBYH3xbpkuqgVQLuLdMDPBbSLWA2IGl/AYCAAC3UCMAJrFWK3wdP4Dc61A7yRAAAIwB0uAqtd4PIPWTAIA2ILWlrAHFBxuAzPXFbqXqAUxmK8A6j5/GL0CCSM9jebtP9kBzB9DaBwAAa4D00+7pS1ZqH38Aimq0DuQ2xnn+kkikAAAAAElFTkSuQmCC"
+          },
+          "trabajando-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAsElEQVR42u3Z0Q1AMBDGcSN4tIMV7MEm1rKOaXhFNNerazn9f8m9aHLpLzhE0xBCTNJ37XYs7TqApxtf5/FU1w2H1gEA8A4I3aQS6PNTCAAAphAAALc3Z+mqFxA69aUrGQLAGKCGuAVI4y92TGo3ZnZJuQWkNgIAAEBeQPQYdQ/QjtHPvkq4B1whyzS8WvUCJIh0PFTaPmZfZNUBcvUBAKA0QPpJp33UW/WpD0DIT7MD4tTwubmeuKEAAAAASUVORK5CYII="
+          },
+          "trabajando-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAq0lEQVR42u3YzQ2AIAyGYUbw6A6u4B66iWu5jtPoVU0afqRg4f2SXkysfQ6A6hwhhDSZaRzOewEoPfixLY8yAzELkAY3AwEAgF2oEQAnsfYgtasfQOi2WLqCIQAAKAPeiyt1kNj7AZQGqG2jvwWkNtYGJJ+8ZgCpiwlALQAnbynAvs5Vqx+A7wNGaixdz9Un2xeYGYAE+vpgAACsAnw/qmJfd3P16Q9ASKO5AFymUgnzwzK1AAAAAElFTkSuQmCC"
+          },
+          "trabajando-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArElEQVR42u2XywmAQAxELcGjPdiCfWgntmU7VqMoeAzRdX/ZvIE5GDDkgUxi1yGEUFMah/64/LYOQOzB93W+/TxLdQBygZgZHAAASKHGUohNHHugUvYLIMVhbgeDmAWQ4g+A1AC1DCwBqCAAlP6k3ABoiyfX++0B1Bqj/gBqPSWCN7J5gG2Zivr3NWoWQAPR6pK/9on2R+YOIFUfAADIDSCdGFo9dR9/AAg1qhNQFVy5ij/lHQAAAABJRU5ErkJggg=="
+          },
+          "te-necesita-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3YwQ2AIAwFUEbw6A6uoHPoJq7lEg7hNHgy0cSmoFAo/U16MVp5xELEOQQCkSWGvvP3BEB64H6fHqkGAgDxCYpNgHnAdd+xzq+ZHaIe8HcZBQA9YB3AQewBqA1FKu0CuGYqlQAAUAuAa7bQgcQ+3z4gtDAAqQFfCwEAgFVAdRuZegC1jG7LWDSjDwfUAygQVZh7ITch3PVk/7jmALnqAACANIA7rI1d5lLVsQdAIBqNE1VCY4iowCNBAAAAAElFTkSuQmCC"
+          },
+          "te-necesita-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3Y0Q1AMBDGcSN4tIMVmINNrGUJQ5iGVxqXc9Kj1f+X3IvE8Wu0TVUVIcQlbVNvxwLw9otvS3+qp5BwINwHBEDQZ52Gy3KDAACQyDIKINVPKPtl1AyQNhKtJIC1ygVok+irAgAgFYA22e6+iPX+/wPuNgYQG/C0EQAApQKS28iyB0jL6Dx2n5b5aJo9QAJJjbUHagOiXY92xi0O4NUHAIC3AdqvQusyF6tPeQBCCHHJDrshTmgo7eawAAAAAElFTkSuQmCC"
+          },
+          "te-necesita-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAn0lEQVR42u3Y3Q2AIAxGUUbw0R1cwT10E9dyHafRBWgKhp9C75f0hcTKIQGiIRBCCCEGs63LGysArSb+XEe0zEMAAAAwOECD+ANIF0qr8gvQNlOvAgDACkDbbKkTyX1+fkBqYwClAX8bAQDgFWDuIhseIB2j97l3rewfW8MDJJDUWHuhtiDaeLFvU3eAWn0AAGgNkI5Xbbx2H38AQibNB+rNoYlyWfIQAAAAAElFTkSuQmCC"
+          },
+          "te-necesita-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3Y0Q1AMBDGcSN4tIMVmINNrGUJQ5iGVxqXc9Kj1f+X3IvE8Wu0TVUVIcQlbVNvxwLw9otvS3+qp5BwINwHBEDQZ52Gy3KDAACQyDIKINVPKPtl1AyQNhKtJIC1ygVok+irAgAgFYA22e6+iPX+/wPuNgYQG/C0EQAApQKS28iyB0jL6Dx2n5b5aJo9QAJJjbUHagOiXY92xi0O4NUHAIC3AdqvQusyF6tPeQBCCHHJDrshTmgo7eawAAAAAElFTkSuQmCC"
+          },
+          "listo-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAqklEQVR42u2XzQ2AIAxGGcGjO7iCe+gmruU6DsJZT15ISkmk/Mh7yXchsfYRC9E5AAAAAKjGMk93LAhYN+69j6ZZke4FpE+om8aLCWhDlith4wi8Ba5jM43ZECOQKQggUFogPMZaEUgW6VYgtWHtQir1/LgCzQ41AghkuhfCoTr3tWo+3wPdCUhCUmHthdqGaOvZ/siGE7CqgwACpQWk41Vbt64zngDAT3kAbUxOCejOFmcAAAAASUVORK5CYII="
+          },
+          "listo-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArElEQVR42u3Xyw2AIBBFUUtwaQ+2YB/aiW3ZjoWw1pUbEr7yG7gvmQ2JZE4ijE4TIYQQUiHrMj+2ApC7caWUtZqFiAeYXiExjXcH0BsHEHrdxVaxQywW8G1wn3vVioYAAABAKEC/7loBeEPEAnwbdg2oUs+PC2j2UAMAkGguMAdqA3TIdWxV6/e3kFiAC+JaN1XoPsn+iYcD5NoHAIDSANOAc63n3mc8ACGd5gXHPSyIJUCuIgAAAABJRU5ErkJggg=="
+          },
+          "listo-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAy0lEQVR42u3XzRFAQAwFYCU46kEL+qATbWlHIXvm5GImk2B/8uRlJhczVr612aXrGEFjHPrDkgSUKjylZEp3EHiAtoTcFw4DsDan25mHBVibVCq8+TYKD5CWkFS42230NwBtibj9lIAFPG1i2I+1aoC3rz5XxgVcA+zr3DRfQwgggABQwH0b8wIwQ2AB1oK1g6fW/XEBbpuaAAIynQv3ptqWqWl+PgfgABJIGlh7oDYh2vVsf2ThAKXGIYCA2gBpe9Wulx4nHoDB+GmckYrVcJKdQg4AAAAASUVORK5CYII="
+          },
+          "listo-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAtklEQVR42u3Xuw2AMAwE0IxAyQ6swB6wCWuxDoOkhoomkmUD+R0+S24ixfhJAYcQGE5jGofTkgSUajzGaMruIPAA7Qh13/hvANKRgmkcHiA1DjcH4ACcA7xKoAGsDyqVfgF3gWNbmuZrCAEEEAAKSD9jvQDMEFiAtWFt8NTa7xfQ7UtNAAGZ5gLnQGtACtnXuWl+vgvBAjSIti7l0zrZ/ondAUrVIYCA2gBpwGnrpev4AzAYP40L6nKvcPFR2hUAAAAASUVORK5CYII="
+          },
+          "error-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAxUlEQVR42u2YMRJAMBBFHUHpDho99+AOOo3WkRRq93AaCmOGMSuyImT3/5nfkGzyzM7aJIogCIIgCBKkNInnvQHge+Nznh0cDEiwAKeNj8PqUEDkARAGgG35s3XddJd+Gl8uwDZgastfmwRRA2AaR73nzgPA3QW5H4C7rjwAqow+TSlXKcP+DwQHcDelfKUQu/UQC+C7jALgt62DGoC+Kj61XgATiOk5Zds4zo6Y6gDeigMAAPgGMF2X27a7ruLoA4Ag4VoAnLEoTUOJnewAAAAASUVORK5CYII="
+          },
+          "error-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAvklEQVR42u2YwQ2AIAxFHcGjBzZwBffQHbx5MfHkSK7jNHoy0UMFCiK0/yf/olB4pqmFqoIgCIIgSLDapj7uBkDqjS/GPFwMSLEA1MaLAQEAAIjy5+txWl8dGl8uwDVgn/usTYKoAbCNo95z5wHAdUHuB+CuKw+AKqOhKRUrZdj/geIAXFMqVQqxWw+xAKnLKACybR3UAGxD96v1AthAbM8p+8aJdsRUB/BVHAAAIDWA7brct92NFUcfAAQJ0wno+gdx6/DkDQAAAABJRU5ErkJggg=="
+          },
+          "error-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAxUlEQVR42u2YMRJAMBBFHUHpDho99+AOOo3WkRRq93AaCmOGMSuyImT3/5nfkGzyzM7aJIogCIIgCBKkNInnvQHge+Nznh0cDEiwAKeNj8PqUEDkARAGgG35s3XddJd+Gl8uwDZgastfmwRRA2AaR73nzgPA3QW5H4C7rjwAqow+TSlXKcP+DwQHcDelfKUQu/UQC+C7jALgt62DGoC+Kj61XgATiOk5Zds4zo6Y6gDeigMAAPgGMF2X27a7ruLoA4Ag4VoAnLEoTUOJnewAAAAASUVORK5CYII="
+          },
+          "error-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAvklEQVR42u2YwQ2AIAxFHcGjBzZwBffQHbx5MfHkSK7jNHoy0UMFCiK0/yf/olB4pqmFqoIgCIIgSLDapj7uBkDqjS/GPFwMSLEA1MaLAQEAAIjy5+txWl8dGl8uwDVgn/usTYKoAbCNo95z5wHAdUHuB+CuKw+AKqOhKRUrZdj/geIAXFMqVQqxWw+xAKnLKACybR3UAGxD96v1AthAbM8p+8aJdsRUB/BVHAAAIDWA7brct92NFUcfAAQJ0wno+gdx6/DkDQAAAABJRU5ErkJggg=="
+          }
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "ir-lugar",
+              "3"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "appleScriptTitledButton",
+        "align": "left",
+        "background": "#92432C",
+        "refreshInterval": 0.5,
+        "source": {
+          "inline": "-- Muñequito de una sesión de Claude (lugar 4 del panel Claudes), animado por cuadros.\n-- Mismo mecanismo que el resumen: se compila una vez y corre cada 0.5 s; claude-barra.py solo corre cada 6 ejecuciones (3 s).\n-- MTMR vuelve a pintar el botón en cada ejecución si el guion devuelve una lista (cambia el ícono, con una imagen nueva) y\n-- casi no gasta nada si devuelve solo el texto y es igual al anterior (medido con AppKit). Por eso solo se devuelve el\n-- ícono cuando cambia: en reposo el botón cuesta casi cero y la animación cuesta solo mientras algo se mueve.\n-- Si el lugar está vacío devuelve texto vacío y MTMR esconde el botón (AppleScriptTouchBarItem.swift:52).\n-- Cadencia: 'trabajando' y 'listo' cambian de cuadro cada 1 s (el guion corre cada 0.5 s y avanza un cuadro cada 2 ejecuciones);\n-- 'te necesita' y 'error' cada 0.5 s, para que se noten.\nproperty orden : \"/usr/bin/python3 -I -S -X pycache_prefix=__CASA__/Library/Caches/com.apple.python __CASA__/touchbar/scripts/claude-barra.py slot 4\"\nproperty cuadro : 0\nproperty espera : 0\nproperty texto : \"\"\nproperty estado : \"listo\"\nproperty puesto : \"\"\n\nset cuadro to cuadro + 1\nif cuadro > 8 then set cuadro to 1\nif espera <= 0 then\n\tset espera to 6\n\ttry\n\t\tset s to do shell script orden as «class utf8»\n\t\tset aviso to (character id 9888) & (character id 65039)\n\t\tif s is \"\" then\n\t\t\tset texto to \"\"\n\t\telse\n\t\t\tset texto to s\n\t\t\tset estado to \"listo\"\n\t\t\tif s starts with (character id 10043) then set estado to \"trabajando\"\n\t\t\tif (s starts with aviso) or (s starts with (character id 9888)) then set estado to \"error\"\n\t\t\tif s starts with (character id 9995) then set estado to \"te-necesita\"\n\t\tend if\n\ton error\n\t\tset texto to \"error\"\n\t\tset estado to \"error\"\n\tend try\nend if\nset espera to espera - 1\nif texto is \"\" then return \"\"\nif estado is \"listo\" or estado is \"trabajando\" then\n\tset n to ((cuadro - 1) div 2) mod 4 + 1\nelse\n\tset n to ((cuadro - 1) mod 4) + 1\nend if\nset etiqueta to estado & \"-\" & n\nif etiqueta is puesto then return texto\nset puesto to etiqueta\nreturn {texto, etiqueta}\n"
+        },
+        "image": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAqklEQVR42u2XzQ2AIAxGGcGjO7iCe+gmruU6DsJZT15ISkmk/Mh7yXchsfYRC9E5AAAAAKjGMk93LAhYN+69j6ZZke4FpE+om8aLCWhDlith4wi8Ba5jM43ZECOQKQggUFogPMZaEUgW6VYgtWHtQir1/LgCzQ41AghkuhfCoTr3tWo+3wPdCUhCUmHthdqGaOvZ/siGE7CqgwACpQWk41Vbt64zngDAT3kAbUxOCejOFmcAAAAASUVORK5CYII="
+        },
+        "alternativeImages": {
+          "trabajando-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArklEQVR42u3ZwQmAMAyF4Y7g0R1cwT10E9dyHafRqwoltTbRNn/gXYSWfhAbwRAoilKpoe/2cwBYH3xbpkuqgVQLuLdMDPBbSLWA2IGl/AYCAAC3UCMAJrFWK3wdP4Dc61A7yRAAAIwB0uAqtd4PIPWTAIA2ILWlrAHFBxuAzPXFbqXqAUxmK8A6j5/GL0CCSM9jebtP9kBzB9DaBwAAa4D00+7pS1ZqH38Aimq0DuQ2xnn+kkikAAAAAElFTkSuQmCC"
+          },
+          "trabajando-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAsElEQVR42u3Z0Q1AMBDGcSN4tIMV7MEm1rKOaXhFNNerazn9f8m9aHLpLzhE0xBCTNJ37XYs7TqApxtf5/FU1w2H1gEA8A4I3aQS6PNTCAAAphAAALc3Z+mqFxA69aUrGQLAGKCGuAVI4y92TGo3ZnZJuQWkNgIAAEBeQPQYdQ/QjtHPvkq4B1whyzS8WvUCJIh0PFTaPmZfZNUBcvUBAKA0QPpJp33UW/WpD0DIT7MD4tTwubmeuKEAAAAASUVORK5CYII="
+          },
+          "trabajando-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAq0lEQVR42u3YzQ2AIAyGYUbw6A6u4B66iWu5jtPoVU0afqRg4f2SXkysfQ6A6hwhhDSZaRzOewEoPfixLY8yAzELkAY3AwEAgF2oEQAnsfYgtasfQOi2WLqCIQAAKAPeiyt1kNj7AZQGqG2jvwWkNtYGJJ+8ZgCpiwlALQAnbynAvs5Vqx+A7wNGaixdz9Un2xeYGYAE+vpgAACsAnw/qmJfd3P16Q9ASKO5AFymUgnzwzK1AAAAAElFTkSuQmCC"
+          },
+          "trabajando-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArElEQVR42u2XywmAQAxELcGjPdiCfWgntmU7VqMoeAzRdX/ZvIE5GDDkgUxi1yGEUFMah/64/LYOQOzB93W+/TxLdQBygZgZHAAASKHGUohNHHugUvYLIMVhbgeDmAWQ4g+A1AC1DCwBqCAAlP6k3ABoiyfX++0B1Bqj/gBqPSWCN7J5gG2Zivr3NWoWQAPR6pK/9on2R+YOIFUfAADIDSCdGFo9dR9/AAg1qhNQFVy5ij/lHQAAAABJRU5ErkJggg=="
+          },
+          "te-necesita-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3YwQ2AIAwFUEbw6A6uoHPoJq7lEg7hNHgy0cSmoFAo/U16MVp5xELEOQQCkSWGvvP3BEB64H6fHqkGAgDxCYpNgHnAdd+xzq+ZHaIe8HcZBQA9YB3AQewBqA1FKu0CuGYqlQAAUAuAa7bQgcQ+3z4gtDAAqQFfCwEAgFVAdRuZegC1jG7LWDSjDwfUAygQVZh7ITch3PVk/7jmALnqAACANIA7rI1d5lLVsQdAIBqNE1VCY4iowCNBAAAAAElFTkSuQmCC"
+          },
+          "te-necesita-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3Y0Q1AMBDGcSN4tIMVmINNrGUJQ5iGVxqXc9Kj1f+X3IvE8Wu0TVUVIcQlbVNvxwLw9otvS3+qp5BwINwHBEDQZ52Gy3KDAACQyDIKINVPKPtl1AyQNhKtJIC1ygVok+irAgAgFYA22e6+iPX+/wPuNgYQG/C0EQAApQKS28iyB0jL6Dx2n5b5aJo9QAJJjbUHagOiXY92xi0O4NUHAIC3AdqvQusyF6tPeQBCCHHJDrshTmgo7eawAAAAAElFTkSuQmCC"
+          },
+          "te-necesita-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAn0lEQVR42u3Y3Q2AIAxGUUbw0R1cwT10E9dyHafRBWgKhp9C75f0hcTKIQGiIRBCCCEGs63LGysArSb+XEe0zEMAAAAwOECD+ANIF0qr8gvQNlOvAgDACkDbbKkTyX1+fkBqYwClAX8bAQDgFWDuIhseIB2j97l3rewfW8MDJJDUWHuhtiDaeLFvU3eAWn0AAGgNkI5Xbbx2H38AQibNB+rNoYlyWfIQAAAAAElFTkSuQmCC"
+          },
+          "te-necesita-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAt0lEQVR42u3Y0Q1AMBDGcSN4tIMVmINNrGUJQ5iGVxqXc9Kj1f+X3IvE8Wu0TVUVIcQlbVNvxwLw9otvS3+qp5BwINwHBEDQZ52Gy3KDAACQyDIKINVPKPtl1AyQNhKtJIC1ygVok+irAgAgFYA22e6+iPX+/wPuNgYQG/C0EQAApQKS28iyB0jL6Dx2n5b5aJo9QAJJjbUHagOiXY92xi0O4NUHAIC3AdqvQusyF6tPeQBCCHHJDrshTmgo7eawAAAAAElFTkSuQmCC"
+          },
+          "listo-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAqklEQVR42u2XzQ2AIAxGGcGjO7iCe+gmruU6DsJZT15ISkmk/Mh7yXchsfYRC9E5AAAAAKjGMk93LAhYN+69j6ZZke4FpE+om8aLCWhDlith4wi8Ba5jM43ZECOQKQggUFogPMZaEUgW6VYgtWHtQir1/LgCzQ41AghkuhfCoTr3tWo+3wPdCUhCUmHthdqGaOvZ/siGE7CqgwACpQWk41Vbt64zngDAT3kAbUxOCejOFmcAAAAASUVORK5CYII="
+          },
+          "listo-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArElEQVR42u3Xyw2AIBBFUUtwaQ+2YB/aiW3ZjoWw1pUbEr7yG7gvmQ2JZE4ijE4TIYQQUiHrMj+2ApC7caWUtZqFiAeYXiExjXcH0BsHEHrdxVaxQywW8G1wn3vVioYAAABAKEC/7loBeEPEAnwbdg2oUs+PC2j2UAMAkGguMAdqA3TIdWxV6/e3kFiAC+JaN1XoPsn+iYcD5NoHAIDSANOAc63n3mc8ACGd5gXHPSyIJUCuIgAAAABJRU5ErkJggg=="
+          },
+          "listo-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAy0lEQVR42u3XzRFAQAwFYCU46kEL+qATbWlHIXvm5GImk2B/8uRlJhczVr612aXrGEFjHPrDkgSUKjylZEp3EHiAtoTcFw4DsDan25mHBVibVCq8+TYKD5CWkFS42230NwBtibj9lIAFPG1i2I+1aoC3rz5XxgVcA+zr3DRfQwgggABQwH0b8wIwQ2AB1oK1g6fW/XEBbpuaAAIynQv3ptqWqWl+PgfgABJIGlh7oDYh2vVsf2ThAKXGIYCA2gBpe9Wulx4nHoDB+GmckYrVcJKdQg4AAAAASUVORK5CYII="
+          },
+          "listo-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAtklEQVR42u3Xuw2AMAwE0IxAyQ6swB6wCWuxDoOkhoomkmUD+R0+S24ixfhJAYcQGE5jGofTkgSUajzGaMruIPAA7Qh13/hvANKRgmkcHiA1DjcH4ACcA7xKoAGsDyqVfgF3gWNbmuZrCAEEEAAKSD9jvQDMEFiAtWFt8NTa7xfQ7UtNAAGZ5gLnQGtACtnXuWl+vgvBAjSIti7l0zrZ/ondAUrVIYCA2gBpwGnrpev4AzAYP40L6nKvcPFR2hUAAAAASUVORK5CYII="
+          },
+          "error-1": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAxUlEQVR42u2YMRJAMBBFHUHpDho99+AOOo3WkRRq93AaCmOGMSuyImT3/5nfkGzyzM7aJIogCIIgCBKkNInnvQHge+Nznh0cDEiwAKeNj8PqUEDkARAGgG35s3XddJd+Gl8uwDZgastfmwRRA2AaR73nzgPA3QW5H4C7rjwAqow+TSlXKcP+DwQHcDelfKUQu/UQC+C7jALgt62DGoC+Kj61XgATiOk5Zds4zo6Y6gDeigMAAPgGMF2X27a7ruLoA4Ag4VoAnLEoTUOJnewAAAAASUVORK5CYII="
+          },
+          "error-2": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAvklEQVR42u2YwQ2AIAxFHcGjBzZwBffQHbx5MfHkSK7jNHoy0UMFCiK0/yf/olB4pqmFqoIgCIIgSLDapj7uBkDqjS/GPFwMSLEA1MaLAQEAAIjy5+txWl8dGl8uwDVgn/usTYKoAbCNo95z5wHAdUHuB+CuKw+AKqOhKRUrZdj/geIAXFMqVQqxWw+xAKnLKACybR3UAGxD96v1AthAbM8p+8aJdsRUB/BVHAAAIDWA7brct92NFUcfAAQJ0wno+gdx6/DkDQAAAABJRU5ErkJggg=="
+          },
+          "error-3": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAxUlEQVR42u2YMRJAMBBFHUHpDho99+AOOo3WkRRq93AaCmOGMSuyImT3/5nfkGzyzM7aJIogCIIgCBKkNInnvQHge+Nznh0cDEiwAKeNj8PqUEDkARAGgG35s3XddJd+Gl8uwDZgastfmwRRA2AaR73nzgPA3QW5H4C7rjwAqow+TSlXKcP+DwQHcDelfKUQu/UQC+C7jALgt62DGoC+Kj61XgATiOk5Zds4zo6Y6gDeigMAAPgGMF2X27a7ruLoA4Ag4VoAnLEoTUOJnewAAAAASUVORK5CYII="
+          },
+          "error-4": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAvklEQVR42u2YwQ2AIAxFHcGjBzZwBffQHbx5MfHkSK7jNHoy0UMFCiK0/yf/olB4pqmFqoIgCIIgSLDapj7uBkDqjS/GPFwMSLEA1MaLAQEAAIjy5+txWl8dGl8uwDVgn/usTYKoAbCNo95z5wHAdUHuB+CuKw+AKqOhKRUrZdj/geIAXFMqVQqxWw+xAKnLKACybR3UAGxD96v1AthAbM8p+8aJdsRUB/BVHAAAIDWA7brct92NFUcfAAQJ0wno+gdx6/DkDQAAAABJRU5ErkJggg=="
+          }
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "ir-lugar",
+              "4"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "appleScriptTitledButton",
+    "align": "left",
+    "width": 100,
+    "background": "#1D3A45",
+    "refreshInterval": 1,
+    "source": {
+      "inline": "-- Guardián de memoria con un chip que cambia de color (verde, ámbar, rojo) y parpadea en rojo.\n-- MTMR vuelve a pintar el botón en cada ejecución si el guion devuelve una lista (cambia el ícono, con una imagen nueva) y\n-- casi no gasta nada si devuelve solo el texto y es igual al anterior (medido con AppKit). Por eso solo se devuelve el\n-- ícono cuando cambia: en reposo el botón cuesta casi cero y la animación cuesta solo mientras algo se mueve.\n-- Corre cada 1 s; ram.py solo se llama cada 10 ejecuciones (10 s).\n-- En ámbar y en rojo el texto es 'Liberar': el chip ya dice la gravedad y el texto dice qué pasa al tocarlo (abre el diálogo de\n-- ram.py liberar). Lo que más pesa y el swap salen en ese diálogo, no en la barra.\nproperty orden : \"/usr/bin/python3 -I -S -X pycache_prefix=__CASA__/Library/Caches/com.apple.python __CASA__/touchbar/scripts/ram.py\"\nproperty cuadro : 0\nproperty espera : 0\nproperty texto : \"RAM OK\"\nproperty nivel : \"ok\"\nproperty puesto : \"\"\n\nset cuadro to cuadro + 1\nif cuadro > 2 then set cuadro to 1\nif espera <= 0 then\n\tset espera to 10\n\ttry\n\t\tset s to do shell script orden as «class utf8»\n\t\tif s starts with (character id 128308) then\n\t\t\tset nivel to \"rojo\"\n\t\t\tset texto to \"Liberar\"\n\t\telse if s starts with (character id 128993) then\n\t\t\tset nivel to \"aviso\"\n\t\t\tset texto to \"Liberar\"\n\t\telse\n\t\t\tset nivel to \"ok\"\n\t\t\tset texto to \"RAM OK\"\n\t\tend if\n\ton error\n\t\tset nivel to \"aviso\"\n\t\tset texto to \"RAM sin datos\"\n\tend try\nend if\nset espera to espera - 1\nif nivel is \"rojo\" then\n\tset etiqueta to \"chip-rojo-\" & cuadro\nelse\n\tset etiqueta to \"chip-\" & nivel\nend if\nif etiqueta is puesto then return texto\nset puesto to etiqueta\nreturn {texto, etiqueta}\n"
+    },
+    "image": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAxElEQVR42u2ZMQ6DMAxFOQJDh86sVU/D3ttyAIZOPUwrkBiwZKFQm+RLz9KfPNhP2Pki6TpCNB73/rsoKw/AUeH5/VllG/k3DwAArQJshbwGovMA2MZv43OnYXqlKgxEDsD7pLUAikdLFsAul1V2w1ZeHy6IPMDRCHmF7GiV6rIdkAHwgGoBhPmADAA7UAvg7DGaBXCZDzQDwA7gA/gAO4AP4ANnRkjmn1gGoPQYlbkXAgAAbqfFAXihAQAAXurbAiCC4gc3ZFIH6zWOngAAAABJRU5ErkJggg=="
+    },
+    "alternativeImages": {
+      "chip-ok": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAxElEQVR42u2ZMQ6DMAxFOQJDh86sVU/D3ttyAIZOPUwrkBiwZKFQm+RLz9KfPNhP2Pki6TpCNB73/rsoKw/AUeH5/VllG/k3DwAArQJshbwGovMA2MZv43OnYXqlKgxEDsD7pLUAikdLFsAul1V2w1ZeHy6IPMDRCHmF7GiV6rIdkAHwgGoBhPmADAA7UAvg7DGaBXCZDzQDwA7gA/gAO4AP4ANnRkjmn1gGoPQYlbkXAgAAbqfFAXihAQAAXurbAiCC4gc3ZFIH6zWOngAAAABJRU5ErkJggg=="
+      },
+      "chip-aviso": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAxElEQVR42u2ZsQ2DQAxF2YCUGYAudXZju8xAQZVRUiQCiQJLFjpic/elZ+lXLuwn7PvirusI0Xjcb99FWXkAjgpP83uVbeTfPAAAtAqwFfIaiM4DYBsfn/1On9eQqjAQOQDvk9YCKB4tWQC7XFbZDVt5fbgg8gBHI+QVsqNVqst2QAbAA6oFEOYDMgDsQC2As8doFsBlPtAMADuAD+AD7AA+gA+cGSGZf2IZgNJjVOZeCAAAuJ0WB+CFBgAAeKlvC4AIih93766W8NEjfwAAAABJRU5ErkJggg=="
+      },
+      "chip-rojo-1": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAwElEQVR42u2ZwQmAMAxFHcGjl07gGu7ljB48OYQjKAoeDASptrYfXuCfckgeJv3YNg0hGn3Xbody5QF4KjzNyynbyNc8AADUCnAV8hpInQfANj6GcNM6DFmVDEQOwPukpQCiR0sWwC6XVe6Grbw+XBB5gKcR8grZ0YrVbzsgA+ABlQJI5gMyAOxAKYC3x2gugN98oBoAdgAfwAfYAXwAH3gzQjL/xDIAsceozL0QAABwOy0OwAsNAADwUl8XAJEodo/o3VfoZb5BAAAAAElFTkSuQmCC"
+      },
+      "chip-rojo-2": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAv0lEQVR42u2ZMQqAMAxFnZ0cXTyB5/BcntHBycMoCg4GQqm2th9e4E8ZkodJP7ZNQ4jG2Hf7qVx5AEKFl3W7ZBv5mgcAgFoB7kJeA6nzANjGp7Z9aB6GrEoGIgfgfdJSANGjJQtgl8sqd8NWXh8uiDxAaIS8Qna0YvXbDsgAeEClAJL5gAwAO1AK4O0xmgvgNx+oBoAdwAfwAXYAH8AH3oyQzD+xDEDsMSpzLwQAANxOiwPwQgMAALzU1wVAJIoD9+f7OUR2R04AAAAASUVORK5CYII="
+      }
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "shellScript",
+        "executablePath": "/bin/sh",
+        "shellArguments": [
+          "__CASA__/touchbar/mtmr/color/acciones.sh",
+          "liberar"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "title": "🟦 Control ▸",
+    "align": "left",
+    "items": [
+      {
+        "type": "escape",
+        "width": 48,
+        "align": "left",
+        "background": "#2B2D33"
+      },
+      {
+        "type": "close",
+        "align": "left",
+        "background": "#2B2D33"
+      },
+      {
+        "type": "staticButton",
+        "title": "",
+        "align": "left",
+        "width": 40,
+        "background": "#1F4E9E",
+        "image": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAUklEQVR42u3WMQ4AEAxAUad1ZNep1cZA0sZ7iVn/UloDgAdi9FiPAAG/BQDkWJ/l1mnZgN3g6UPSBpxefCvgeqgAAbbQJwFeYgBSfAkECACAcxPzFWufSRV76gAAAABJRU5ErkJggg=="
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "brillo-menos"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "",
+        "align": "left",
+        "width": 40,
+        "background": "#1F4E9E",
+        "image": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAbUlEQVR42u3YQQqAMAwAwb7WJ/udevUmgQYTMgue7UBpS9aSlNK+r/3+AACmAdRtS6RvOQAADT2t2m2NtoCvhZeHtAVEF14OUg4Q/UE2IAwGAPj5kecUcpFNBXiNylzIVALAXEiTTi0AAElHegDOTDxdPqlv3gAAAABJRU5ErkJggg=="
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "brillo-mas"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "illuminationDown",
+        "align": "left",
+        "width": 40,
+        "background": "#1F4E9E"
+      },
+      {
+        "type": "illuminationUp",
+        "align": "left",
+        "width": 40,
+        "background": "#1F4E9E"
+      },
+      {
+        "type": "staticButton",
+        "title": "",
+        "align": "left",
+        "width": 40,
+        "background": "#1F4E9E",
+        "image": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAcElEQVR42u3YSwrAIAxFUfe/34xbuoCCVEJCei44f1eUfNYCACCRiLieQ6AqOIHq4ASqgxOoDv4msCuWfgHtBXYDfn1Cp4IETgXSCx8BAj4xgZmFbEwlbtOs/a4bJWCgmSZgK2GxRWDYcneMAACgNTcImM1Mh9oUHgAAAABJRU5ErkJggg=="
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "silencio"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "",
+        "align": "left",
+        "width": 40,
+        "background": "#1F4E9E",
+        "image": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAW0lEQVR42u3YQQpAIQhAQe9/X9dFVwhKkXnw985fRBkhSdLDMnOdD6BqcIDqwQGqBweoHhzg14AAAAB3gOc/AgCgOcApBOAyB+BFNgNgK2GxBTBsuTsGIElq3QZHls1McWgupAAAAABJRU5ErkJggg=="
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "volumen-menos"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "",
+        "align": "left",
+        "width": 40,
+        "background": "#1F4E9E",
+        "image": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAXElEQVR42u3YwQ0AIQgAQfrvl7fGHkQwmU3uz9zDKBGSJBWWmet8AF2DA3QPDtA9OED34ACvBrwFuA4HABgOqPoRAAC/AJxCANMBbqMeNAC2EhZbALbTPwMkSaPbz1JJG+XRlPUAAAAASUVORK5CYII="
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "volumen-mas"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "appleScriptTitledButton",
+        "align": "left",
+        "width": 98,
+        "background": "#173B78",
+        "refreshInterval": 3,
+        "source": {
+          "inline": "-- Botón de interruptor con luz: pregunta el estado a acciones.sh (cada 3 s, solo con el panel abierto).\nproperty orden : \"/bin/sh __CASA__/touchbar/mtmr/color/acciones.sh estado oscuro\"\nproperty puesto : \"\"\nset s to \"off\"\ntry\n\tset s to do shell script orden\nend try\nif s is \"on\" then\n\tset etiqueta to \"luz-on\"\nelse\n\tset etiqueta to \"luz-off\"\nend if\nif etiqueta is puesto then return \"Oscuro\"\nset puesto to etiqueta\nreturn {\"Oscuro\", etiqueta}\n"
+        },
+        "image": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAW0lEQVR42u3XsQ3AIAwAQTZJzQQZKh0TsDmZACQXSBjdSe79FaYUAABI76nviIyAXYt/rS/nuJC0AdHFjwu5JiC6+CxEgAABAgTkDPASZ7uJXKM+NLcGAABA2A/8UMG/DbuqbgAAAABJRU5ErkJggg=="
+        },
+        "alternativeImages": {
+          "luz-on": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAbElEQVR42u3XoQ2AMBBA0SomwrED+zEWYQaWwIBCUNGkEMiVvJecv696TQkAAJrXjcNeMwLeWrxfpuKEC2k2IF9k3tbLhA/5TcC5UG1AHiLgacDdESBAgIBvTojwL3FzAa7R6P8CPzIAAAjvAO8kEj4wFX+fAAAAAElFTkSuQmCC"
+          },
+          "luz-off": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAW0lEQVR42u3XsQ3AIAwAQTZJzQQZKh0TsDmZACQXSBjdSe79FaYUAABI76nviIyAXYt/rS/nuJC0AdHFjwu5JiC6+CxEgAABAgTkDPASZ7uJXKM+NLcGAABA2A/8UMG/DbuqbgAAAABJRU5ErkJggg=="
+          }
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "modo-oscuro"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "appleScriptTitledButton",
+        "align": "left",
+        "width": 85,
+        "background": "#173B78",
+        "refreshInterval": 3,
+        "source": {
+          "inline": "-- Botón de interruptor con luz: pregunta el estado a acciones.sh (cada 3 s, solo con el panel abierto).\nproperty orden : \"/bin/sh __CASA__/touchbar/mtmr/color/acciones.sh estado wifi\"\nproperty puesto : \"\"\nset s to \"off\"\ntry\n\tset s to do shell script orden\nend try\nif s is \"on\" then\n\tset etiqueta to \"luz-on\"\nelse\n\tset etiqueta to \"luz-off\"\nend if\nif etiqueta is puesto then return \"Wi-Fi\"\nset puesto to etiqueta\nreturn {\"Wi-Fi\", etiqueta}\n"
+        },
+        "image": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAW0lEQVR42u3XsQ3AIAwAQTZJzQQZKh0TsDmZACQXSBjdSe79FaYUAABI76nviIyAXYt/rS/nuJC0AdHFjwu5JiC6+CxEgAABAgTkDPASZ7uJXKM+NLcGAABA2A/8UMG/DbuqbgAAAABJRU5ErkJggg=="
+        },
+        "alternativeImages": {
+          "luz-on": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAbElEQVR42u3XoQ2AMBBA0SomwrED+zEWYQaWwIBCUNGkEMiVvJecv696TQkAAJrXjcNeMwLeWrxfpuKEC2k2IF9k3tbLhA/5TcC5UG1AHiLgacDdESBAgIBvTojwL3FzAa7R6P8CPzIAAAjvAO8kEj4wFX+fAAAAAElFTkSuQmCC"
+          },
+          "luz-off": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAW0lEQVR42u3XsQ3AIAwAQTZJzQQZKh0TsDmZACQXSBjdSe79FaYUAABI76nviIyAXYt/rS/nuJC0AdHFjwu5JiC6+CxEgAABAgTkDPASZ7uJXKM+NLcGAABA2A/8UMG/DbuqbgAAAABJRU5ErkJggg=="
+          }
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "wifi"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "appleScriptTitledButton",
+        "align": "left",
+        "width": 115,
+        "background": "#173B78",
+        "refreshInterval": 3,
+        "source": {
+          "inline": "-- Botón de interruptor con luz: pregunta el estado a acciones.sh (cada 3 s, solo con el panel abierto).\nproperty orden : \"/bin/sh __CASA__/touchbar/mtmr/color/acciones.sh estado despierto\"\nproperty puesto : \"\"\nset s to \"off\"\ntry\n\tset s to do shell script orden\nend try\nif s is \"on\" then\n\tset etiqueta to \"luz-on\"\nelse\n\tset etiqueta to \"luz-off\"\nend if\nif etiqueta is puesto then return \"Despierto\"\nset puesto to etiqueta\nreturn {\"Despierto\", etiqueta}\n"
+        },
+        "image": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAW0lEQVR42u3XsQ3AIAwAQTZJzQQZKh0TsDmZACQXSBjdSe79FaYUAABI76nviIyAXYt/rS/nuJC0AdHFjwu5JiC6+CxEgAABAgTkDPASZ7uJXKM+NLcGAABA2A/8UMG/DbuqbgAAAABJRU5ErkJggg=="
+        },
+        "alternativeImages": {
+          "luz-on": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAbElEQVR42u3XoQ2AMBBA0SomwrED+zEWYQaWwIBCUNGkEMiVvJecv696TQkAAJrXjcNeMwLeWrxfpuKEC2k2IF9k3tbLhA/5TcC5UG1AHiLgacDdESBAgIBvTojwL3FzAa7R6P8CPzIAAAjvAO8kEj4wFX+fAAAAAElFTkSuQmCC"
+          },
+          "luz-off": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAW0lEQVR42u3XsQ3AIAwAQTZJzQQZKh0TsDmZACQXSBjdSe79FaYUAABI76nviIyAXYt/rS/nuJC0AdHFjwu5JiC6+CxEgAABAgTkDPASZ7uJXKM+NLcGAABA2A/8UMG/DbuqbgAAAABJRU5ErkJggg=="
+          }
+        },
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "despierto"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "🔒",
+        "align": "left",
+        "width": 40,
+        "background": "#1F4E9E",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "bloquear"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "title": "🟩 Música ▸",
+        "align": "left",
+        "items": [
+          {
+            "type": "escape",
+            "width": 48,
+            "align": "left",
+            "background": "#2B2D33"
+          },
+          {
+            "type": "close",
+            "align": "left",
+            "background": "#2B2D33"
+          },
+          {
+            "type": "staticButton",
+            "title": "",
+            "align": "left",
+            "width": 44,
+            "background": "#12843C",
+            "image": {
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAWElEQVR42u3YMQ4AERBAUfe/79S0GmGCgryXaHfnFxtWKQAADEVE7ddz7xGw+FwBtwNmAws4HZAdWMBuwO7AArIBpwcWIMBHLMBO/FeA06gfGgFuJQAAmGjB0Yb7Hc9aiAAAAABJRU5ErkJggg=="
+            },
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "musica-anterior"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "staticButton",
+            "title": "",
+            "align": "left",
+            "width": 44,
+            "background": "#12843C",
+            "image": {
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAVUlEQVR42u3XMQ5AERBAQfe/79a0WlmEzUyi/es1+K0BAMBzIqLP6/b30/PLBewOEpANyA4QsDtgdaCA0wHZDQoQ8HuAU8hFVj3Aa9QPTfUAAAA4bgDoTws7D339MQAAAABJRU5ErkJggg=="
+            },
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "musica"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "staticButton",
+            "title": "",
+            "align": "left",
+            "width": 44,
+            "background": "#12843C",
+            "image": {
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAX0lEQVR42u3YOQ7AIAwAQf7/X9ekpYmIEBBhZiRqe5sclAIAQFdE1PYcNyddwKpBAkYDZg0WMCtgdBEBqwK+LiZgV8DbogIE3BLgKeRFlj3A16gfmuwBbiV+ngMAkMED6PuG+1wT3/MAAAAASUVORK5CYII="
+            },
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "musica-siguiente"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "appleScriptTitledButton",
+            "align": "left",
+            "width": 110,
+            "background": "#0E5A2B",
+            "refreshInterval": 3,
+            "source": {
+              "inline": "-- Aleatorio / repetir de Spotify con luz verde si está activo; se pregunta cada 2 s, solo con el panel abierto.\nproperty puesto : \"\"\nset activo to false\ntry\n\tif application id \"com.spotify.client\" is running then\n\t\twith timeout of 2 seconds\n\t\t\ttell application id \"com.spotify.client\" to set activo to shuffling\n\t\tend timeout\n\tend if\nend try\nif activo then\n\tset etiqueta to \"aleatorio-on\"\nelse\n\tset etiqueta to \"aleatorio-off\"\nend if\nif etiqueta is puesto then return \"Aleatorio\"\nset puesto to etiqueta\nreturn {\"Aleatorio\", etiqueta}\n"
+            },
+            "image": {
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAaklEQVR42u3WwQmAMBBFQfv1ZgV2rh0o6HfZlRnwFoIvhCTLAgAAba3bflx9qXkFPJ347fh4yG8C0uF3Px4LGR/QfQsKSIcImHLxCUgfowK6Hpvloe0Dqp7Tn7+NxgRU78H4Ao0PAACAMideTj/PaoqPSAAAAABJRU5ErkJggg=="
+            },
+            "alternativeImages": {
+              "aleatorio-on": {
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAa0lEQVR42u3WwQmAMBBFQSuxNru2HO1AQb/LrsyAtxB8ISRZFgAAaGvdt+PqS80r4OnEb8fHQ34TkA6/+/FYyPiA7ltQQDpEwJSLT0D6GBXQ9dgsD20fUPWc/vxtNCageg/GF2h8AAAAlDkBPOQ4L+9omLQAAAAASUVORK5CYII="
+              },
+              "aleatorio-off": {
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAaklEQVR42u3WwQmAMBBFQfv1ZgV2rh0o6HfZlRnwFoIvhCTLAgAAba3bflx9qXkFPJ347fh4yG8C0uF3Px4LGR/QfQsKSIcImHLxCUgfowK6Hpvloe0Dqp7Tn7+NxgRU78H4Ao0PAACAMideTj/PaoqPSAAAAABJRU5ErkJggg=="
+              }
+            },
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "musica-aleatorio"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "appleScriptTitledButton",
+            "align": "left",
+            "width": 98,
+            "background": "#0E5A2B",
+            "refreshInterval": 3,
+            "source": {
+              "inline": "-- Aleatorio / repetir de Spotify con luz verde si está activo; se pregunta cada 2 s, solo con el panel abierto.\nproperty puesto : \"\"\nset activo to false\ntry\n\tif application id \"com.spotify.client\" is running then\n\t\twith timeout of 2 seconds\n\t\t\ttell application id \"com.spotify.client\" to set activo to repeating\n\t\tend timeout\n\tend if\nend try\nif activo then\n\tset etiqueta to \"repetir-on\"\nelse\n\tset etiqueta to \"repetir-off\"\nend if\nif etiqueta is puesto then return \"Repetir\"\nset puesto to etiqueta\nreturn {\"Repetir\", etiqueta}\n"
+            },
+            "image": {
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAXklEQVR42u3YOwrAIBBAQe9r5wlyc4OtffYT5oGtyxQiOoYkSQWa69lnAWQD2kI+A9wbRy8AgGqA9ocYIPoiA8ieBwAAAADQ6uIByB4AUO1hAwBQBeAHzWcsgCTph70yb50OkfqO7AAAAABJRU5ErkJggg=="
+            },
+            "alternativeImages": {
+              "repetir-on": {
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAX0lEQVR42u3YOwrAIBBAQU/i2bx1jmOwtc9+wjywdZlCRMeQJKlA81n7LIBsQFvIZ4B74+gFAFAN0P4QA0RfZADZ8wAAAAAAWl08ANkDAKo9bAAAqgD8oPmMBZAk/bAXZseQzth6InAAAAAASUVORK5CYII="
+              },
+              "repetir-off": {
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAXklEQVR42u3YOwrAIBBAQe9r5wlyc4OtffYT5oGtyxQiOoYkSQWa69lnAWQD2kI+A9wbRy8AgGqA9ocYIPoiA8ieBwAAAADQ6uIByB4AUO1hAwBQBeAHzWcsgCTph70yb50OkfqO7AAAAABJRU5ErkJggg=="
+              }
+            },
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "musica-repetir"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "staticButton",
+            "title": "",
+            "align": "left",
+            "width": 44,
+            "background": "#0E5A2B",
+            "image": {
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAW0lEQVR42u3YQQpAIQhAQe9/X9dFVwhKkXnw985fRBkhSdLDMnOdD6BqcIDqwQGqBweoHhzg14AAAAB3gOc/AgCgOcApBOAyB+BFNgNgK2GxBTBsuTsGIElq3QZHls1McWgupAAAAABJRU5ErkJggg=="
+            },
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "musica-vol-menos"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "staticButton",
+            "title": "",
+            "align": "left",
+            "width": 44,
+            "background": "#0E5A2B",
+            "image": {
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAXElEQVR42u3YwQ0AIQgAQfrvl7fGHkQwmU3uz9zDKBGSJBWWmet8AF2DA3QPDtA9OED34ACvBrwFuA4HABgOqPoRAAC/AJxCANMBbqMeNAC2EhZbALbTPwMkSaPbz1JJG+XRlPUAAAAASUVORK5CYII="
+            },
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "musica-vol-mas"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "staticButton",
+            "title": "Abrir Spotify",
+            "align": "left",
+            "width": 114,
+            "background": "#12843C",
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "musica-abrir"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "title": "Más ▸",
+        "align": "left",
+        "items": [
+          {
+            "type": "escape",
+            "width": 48,
+            "align": "left",
+            "background": "#2B2D33"
+          },
+          {
+            "type": "close",
+            "align": "left",
+            "background": "#2B2D33"
+          },
+          {
+            "type": "staticButton",
+            "title": "Mission Control",
+            "align": "left",
+            "width": 129,
+            "background": "#2D4A6D",
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "mission-control"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "staticButton",
+            "title": "🚀 Launchpad",
+            "align": "left",
+            "width": 124,
+            "background": "#2D4A6D",
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "launchpad"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "staticButton",
+            "title": "🖥 Escritorio",
+            "align": "left",
+            "width": 112,
+            "background": "#2D4A6D",
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "escritorio"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "staticButton",
+            "title": "🌌 Protector",
+            "align": "left",
+            "width": 112,
+            "background": "#2D4A6D",
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "protector"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "staticButton",
+            "title": "🌑 Apagar pantalla",
+            "align": "left",
+            "width": 155,
+            "background": "#2D4A6D",
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "pantalla"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "staticButton",
+            "title": "😴 Dormir",
+            "align": "left",
+            "width": 94,
+            "background": "#2D4A6D",
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "dormir"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "staticButton",
+            "title": "😀 Emoji",
+            "align": "left",
+            "width": 85,
+            "background": "#2D4A6D",
+            "actions": [
+              {
+                "trigger": "singleTap",
+                "action": "shellScript",
+                "executablePath": "/bin/sh",
+                "shellArguments": [
+                  "__CASA__/touchbar/mtmr/color/acciones.sh",
+                  "emoji"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "exitTouchbar",
+            "title": "⏏ Salir",
+            "width": 70,
+            "align": "left",
+            "background": "#3A3C42"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "title": "🟪 Capturas ▸",
+    "align": "left",
+    "items": [
+      {
+        "type": "escape",
+        "width": 48,
+        "align": "left",
+        "background": "#2B2D33"
+      },
+      {
+        "type": "close",
+        "align": "left",
+        "background": "#2B2D33"
+      },
+      {
+        "type": "staticButton",
+        "title": "Área",
+        "align": "left",
+        "width": 60,
+        "background": "#5B34B8",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "cap-area"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "📋 Área",
+        "align": "left",
+        "width": 85,
+        "background": "#472A8F",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "cap-area-portapapeles"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "Ventana",
+        "align": "left",
+        "width": 84,
+        "background": "#5B34B8",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "cap-ventana"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "📋",
+        "align": "left",
+        "width": 40,
+        "background": "#472A8F",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "cap-ventana-portapapeles"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "Pantalla",
+        "align": "left",
+        "width": 82,
+        "background": "#5B34B8",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "cap-pantalla"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "📋",
+        "align": "left",
+        "width": 40,
+        "background": "#472A8F",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "cap-pantalla-portapapeles"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "🎥 Grabar",
+        "align": "left",
+        "width": 100,
+        "background": "#5B34B8",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "cap-grabar"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "📱 Touch Bar",
+        "align": "left",
+        "width": 122,
+        "background": "#3A2578",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "cap-touchbar"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "📂 Carpeta",
+        "align": "left",
+        "width": 108,
+        "background": "#3A2578",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "cap-carpeta"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "🖼 Última",
+        "align": "left",
+        "width": 97,
+        "background": "#3A2578",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "cap-ultima"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "🎨",
+        "align": "left",
+        "width": 40,
+        "background": "#3A2578",
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "shellScript",
+            "executablePath": "/bin/sh",
+            "shellArguments": [
+              "__CASA__/touchbar/mtmr/color/acciones.sh",
+              "medidor-color"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "staticButton",
+    "title": "Forzar",
+    "align": "left",
+    "width": 68,
+    "background": "#B3262C",
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "shellScript",
+        "executablePath": "/bin/sh",
+        "shellArguments": [
+          "__CASA__/touchbar/mtmr/color/acciones.sh",
+          "forzar"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 40,
+    "background": "#12843C",
+    "image": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAWElEQVR42u3YMQ4AERBAUfe/79S0GmGCgryXaHfnFxtWKQAADEVE7ddz7xGw+FwBtwNmAws4HZAdWMBuwO7AArIBpwcWIMBHLMBO/FeA06gfGgFuJQAAmGjB0Yb7Hc9aiAAAAABJRU5ErkJggg=="
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "shellScript",
+        "executablePath": "/bin/sh",
+        "shellArguments": [
+          "__CASA__/touchbar/mtmr/color/acciones.sh",
+          "musica-anterior"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 40,
+    "background": "#12843C",
+    "image": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAVUlEQVR42u3XMQ5AERBAQfe/79a0WlmEzUyi/es1+K0BAMBzIqLP6/b30/PLBewOEpANyA4QsDtgdaCA0wHZDQoQ8HuAU8hFVj3Aa9QPTfUAAAA4bgDoTws7D339MQAAAABJRU5ErkJggg=="
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "shellScript",
+        "executablePath": "/bin/sh",
+        "shellArguments": [
+          "__CASA__/touchbar/mtmr/color/acciones.sh",
+          "musica"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "center",
+    "width": 40,
+    "background": "#12843C",
+    "image": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAX0lEQVR42u3YOQ7AIAwAQf7/X9ekpYmIEBBhZiRqe5sclAIAQFdE1PYcNyddwKpBAkYDZg0WMCtgdBEBqwK+LiZgV8DbogIE3BLgKeRFlj3A16gfmuwBbiV+ngMAkMED6PuG+1wT3/MAAAAASUVORK5CYII="
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "shellScript",
+        "executablePath": "/bin/sh",
+        "shellArguments": [
+          "__CASA__/touchbar/mtmr/color/acciones.sh",
+          "musica-siguiente"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "appleScriptTitledButton",
+    "align": "center",
+    "width": 132,
+    "background": "#0C3F20",
+    "refreshInterval": 0.5,
+    "source": {
+      "inline": "-- Botón de música: barras de ecualizador y 'canción – artista' que se desplaza mientras Spotify suena; quieto en pausa.\n-- La canción va primero: quieto o en pausa el texto se corta a 12 letras y así se ve el nombre de la canción, no solo el artista.\n-- MTMR vuelve a pintar el botón en cada ejecución si el guion devuelve una lista (cambia el ícono, con una imagen nueva) y\n-- casi no gasta nada si devuelve solo el texto y es igual al anterior (medido con AppKit). Por eso solo se devuelve el\n-- ícono cuando cambia: en reposo el botón cuesta casi cero y la animación cuesta solo mientras algo se mueve.\n-- Corre cada 0.5 s. A Spotify solo se le pregunta cada 7 ejecuciones (3.5 s); lo demás es aritmética en proceso.\nproperty cuadro : 0\nproperty espera : 0\nproperty estado : \"cerrado\"\nproperty linea : \"\"\nproperty pos : -4\nproperty ventana : 13\nproperty puesto : \"\"\n\nset cuadro to cuadro + 1\nif cuadro > 4 then set cuadro to 1\nif espera <= 0 then\n\tset espera to 7\n\t-- [SPOTIFY-INICIO]\n\ttry\n\t\tif application id \"com.spotify.client\" is not running then\n\t\t\tset estado to \"cerrado\"\n\t\t\tset linea to \"\"\n\t\telse\n\t\t\twith timeout of 2 seconds\n\t\t\t\ttell application id \"com.spotify.client\"\n\t\t\t\t\tset parado to (player state is stopped)\n\t\t\t\t\tset suena to (player state is playing)\n\t\t\t\t\tif parado then\n\t\t\t\t\t\tset nueva to \"\"\n\t\t\t\t\telse\n\t\t\t\t\t\tset nueva to (name of current track) & \" \" & (character id 8211) & \" \" & (artist of current track)\n\t\t\t\t\tend if\n\t\t\t\tend tell\n\t\t\tend timeout\n\t\t\tif suena then\n\t\t\t\tset estado to \"suena\"\n\t\t\telse\n\t\t\t\tset estado to \"pausa\"\n\t\t\tend if\n\t\t\tif nueva is not linea then\n\t\t\t\tset linea to nueva\n\t\t\t\tset pos to -4\n\t\t\tend if\n\t\tend if\n\ton error errMsg number errNum\n\t\tif errNum is -1743 then\n\t\t\tset estado to \"permiso\"\n\t\telse\n\t\t\tset estado to \"cerrado\"\n\t\tend if\n\t\tset linea to \"\"\n\tend try\n\t-- [SPOTIFY-FIN]\nend if\nset espera to espera - 1\nif estado is \"permiso\" then return my salida(\"Dar permiso\", \"eq-play\")\nif linea is \"\" then return my salida(\"Spotify\", \"eq-play\")\nset largo to count characters of linea\nif largo <= ventana then\n\tset vista to linea\nelse if estado is \"suena\" then\n\tset base to linea & \"     \"\n\tset pos to pos + 1\n\tif pos >= (count characters of base) then set pos to -4\n\tset p to pos\n\tif p < 0 then set p to 0\n\tif p is 0 then\n\t\tset rotada to base\n\telse\n\t\tset rotada to (text (p + 1) thru -1 of base) & (text 1 thru p of base)\n\tend if\n\tset vista to text 1 thru ventana of rotada\nelse\n\tset vista to (text 1 thru (ventana - 1) of linea) & (character id 8230)\nend if\nif estado is \"suena\" then return my salida(vista, \"eq-\" & cuadro)\nreturn my salida(vista, \"eq-pausa\")\n\non salida(t, etiqueta)\n\tif etiqueta is puesto then return t\n\tset puesto to etiqueta\n\treturn {t, etiqueta}\nend salida\n"
+    },
+    "image": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAU0lEQVR42u3XsQ0AIAgAQfefzCHcRVtLOxDuEgb4wghjAADwbO617xEQHfBdUPmA9EHtAtIFtQ8IDxIQHSRAgEfcPMBPbJmrHuAic9RXDwAAKOQAIvbE3SVo/zEAAAAASUVORK5CYII="
+    },
+    "alternativeImages": {
+      "eq-1": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAX0lEQVR42u3Y0QnAIAxAQSdxNsftBv3pLnEBv1qIht6DDHAQMNiaJEmSXnfFE6sByKrfI1YDAAAAAABQ4sH7DeDYVQMA+HgmA1RZDQAAgOSTA2D3qgEAAAAAlPzlkJKb+KKcXZ7F5bYAAAAASUVORK5CYII="
+      },
+      "eq-2": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAY0lEQVR42u3UwQnAIAxAUSdxto7bDXpxl3SAeigSasX3IVfDQ7QUSZK0QWe06A3AV9XriN4AAPwVkP3oAGYvBAAAAFgDkPZ9Awyel7YXAABgE8Dbbw9g9pUDAAAAAAAASHp0A8tSX/zFVeuHAAAAAElFTkSuQmCC"
+      },
+      "eq-3": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAZ0lEQVR42u3WwQnAIAxAUSfpbB23G/TiLukCHnqIrZH3ITdBHgramiRJC3VFj9EAfNVxnzEaAAAAAIA1AdkPD8DfGwIAAAAAAADM2PDtlwNgFiB73f6A7CMHqHI1AAAAAABqfSWk4j2gzfAtHgTRpQAAAABJRU5ErkJggg=="
+      },
+      "eq-4": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAZUlEQVR42u3Y0QnAIAxAQSdxto7bDfrjLnEBPwoVa/AeZIDDgGIpkiR96I4WowFYVX2uGA0AAAAAAECKC+8YwLarti3g7ZEDZFkNAAAAgByAaU8OgL9XDQAAAAAAAAAg4U+ftLgOM1KX3GRebLEAAAAASUVORK5CYII="
+      },
+      "eq-pausa": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAQklEQVR42u3PwQkAMAgEQfuvLEXYi+kgIPiQMAP3vMdGAADQdirrtemfAAECBAgQIECAAAECBAgQIECAgB0BAAAfuISoc0xohJvcAAAAAElFTkSuQmCC"
+      },
+      "eq-play": {
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAU0lEQVR42u3XsQ0AIAgAQfefzCHcRVtLOxDuEgb4wghjAADwbO617xEQHfBdUPmA9EHtAtIFtQ8IDxIQHSRAgEfcPMBPbJmrHuAic9RXDwAAKOQAIvbE3SVo/zEAAAAASUVORK5CYII="
+      }
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "shellScript",
+        "executablePath": "/bin/sh",
+        "shellArguments": [
+          "__CASA__/touchbar/mtmr/color/acciones.sh",
+          "musica"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,56 @@
+{
+ "principal#1": {
+  "titulo": "✻1 ✋1 💤1",
+  "icono": "te-necesita-1"
+ },
+ "principal#3": {
+  "titulo": "RAM OK",
+  "icono": "chip-ok"
+ },
+ "principal#13": {
+  "titulo": "1\u2009\u200a:47\u200a \u2009\u200a▮▮▮▮▯▯▯▯"
+ },
+ "claudes#2": {
+  "titulo": "✻ trabajo·2",
+  "icono": "trabajando-1"
+ },
+ "claudes#3": {
+  "titulo": "💤 notas·3",
+  "icono": "listo-1"
+ },
+ "claudes#4": {
+  "titulo": "✋ trabajo·102",
+  "icono": "te-necesita-1"
+ },
+ "claudes#5": {
+  "titulo": "libre",
+  "icono": "vacio"
+ },
+ "control#5": {
+  "titulo": "Oscuro",
+  "icono": "luz-on"
+ },
+ "control#6": {
+  "titulo": "Wi-Fi",
+  "icono": "luz-on"
+ },
+ "control#7": {
+  "titulo": "Despierto",
+  "icono": "luz-off"
+ },
+ "control/musica#9": {
+  "titulo": "\u200b",
+  "icono": "aleatorio-on"
+ },
+ "control/musica#10": {
+  "titulo": "\u200b",
+  "icono": "repetir-off"
+ },
+ "control/musica#14": {
+  "titulo": "Ella Baila So",
+  "icono": "eq-2"
+ },
+ "control/musica#15": {
+  "titulo": "1\u2009\u200a:47\u200a \u2009\u200a▮▮▮▮▮▮▯▯▯▯▯▯ 3:35"
+ }
+}
